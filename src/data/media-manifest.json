@@ -1,0 +1,262 @@
+{
+  "portugal-hero": {
+    "id": "portugal-hero",
+    "title": "File:Cristiano Ronaldo 2223.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2223.jpg",
+    "artist": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      1279
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/portugal-hero-640.webp",
+        "width": 640,
+        "height": 426
+      },
+      "1280": {
+        "src": "/media/portugal-hero-1280.webp",
+        "width": 1280,
+        "height": 853
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBACdASoYABAAPwForE6rJaQiMAgBYCAJaACdMoAvQBPZH6K+rBs8EUONI6pAAP7Zmyy5vPvDSIy66/oYqFhtpifz14FxGZUBAgUkpDn4mQv7LCcwDfViTiBSUlILZ4aTcxhlbJZ9UtVNjFLQGKwZdqsS0gEImj9IvCzgDLOwWTRqVQidPZkxJ70rdyrwdamOuVZ0URkhYTg+aHMuOzboodXfyNYxxoX+UgZambcPb+AA"
+  },
+  "portugal-action": {
+    "id": "portugal-action",
+    "title": "File:Cristiano Ronaldo 0889.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_0889.jpg",
+    "artist": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/portugal-action-640.webp",
+        "width": 640,
+        "height": 426
+      },
+      "1280": {
+        "src": "/media/portugal-action-1280.webp",
+        "width": 1280,
+        "height": 853
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABAAPwForE6rJaQiMAgBYCAJaAC7ACHTPHSGtUTRlR8fAAD+6Mx74JpkuJbV3JXku4m1SZIicIvzrMvolwkeqBvXF9WjkwLUyPNt78ZBmY8HCV2Fp+9FtdRjPr3sCkJPQHCw89AcJP30TFa/hJAA"
+  },
+  "sporting-museum": {
+    "id": "sporting-museum",
+    "title": "File:C.Ronaldo at Museum Mundo Sporting.JPG",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:C.Ronaldo_at_Museum_Mundo_Sporting.JPG",
+    "artist": "Threeohsix",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/sporting-museum-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      "1280": {
+        "src": "/media/sporting-museum-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADQBQCdASoYABIAPwF0rVKrJqOiqAqpYCAJQBadZYMME0WFlMOaYxO3trGtX6U4NTuStMfdRMcAAP3wA4wvEr8LOLtxoqpAH4VcgWv3vfB4zhPzEZvFC22Wo9tCv+sQRmMmh4UfKhIeSvc9gSXwRbQOV/OVMB4UbAtlmmCBWIBTvjOlXh+qLgzbHPNxjhYfA/C0joCqHT+3cUH4dP2XiZEYAI3mw+ZjVTbuzSwk8AAr6Fmta6cljObbXtDnWAAA"
+  },
+  "united-first": {
+    "id": "united-first",
+    "title": "File:Cristiano Ronaldo of Manchester United, November 5, 2008, B.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008,_B.jpg",
+    "artist": "https://www.flickr.com/people/gowestphoto/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1200,
+      800
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/united-first-640.webp",
+        "width": 640,
+        "height": 427
+      },
+      "1280": {
+        "src": "/media/united-first-1280.webp",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoYABAAPwFqrE8rJiQiMAgBYCAJbADImCHgC7MWftSeHMyoAP7ujlfkrVSSMVcQvTz0jY536VDUzsr/lpPXeFkDwQ9TDvKW7+x4rp/2Zw93PD2CmgAAAA=="
+  },
+  "united-second": {
+    "id": "united-second",
+    "title": "File:Manchester United v Newcastle United, 11 September 2021 (01).jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Newcastle_United,_11_September_2021_(01).jpg",
+    "artist": "Ardfern",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      1284
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/united-second-640.webp",
+        "width": 640,
+        "height": 428
+      },
+      "1280": {
+        "src": "/media/united-second-1280.webp",
+        "width": 1280,
+        "height": 856
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPwFqrU8rJaQiMAgBYCAJZgAAXlTrMXEcDaKoxjQwAP5hbM4jRjlSAbLioKDhEr8d0sdLL40BThVMnIFZW4CQ4W8NsIHcuu/OnFBPtcXRs0Ewfnavlv6zGXXQqUh+oq/ra/AXvu78YzBISjX+52agNSuc0AA="
+  },
+  "real-madrid": {
+    "id": "real-madrid",
+    "title": "File:Cristiano Ronaldo (35480124482).jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_(35480124482).jpg",
+    "artist": "Oleg Dubyna from Poltava, Ukraine",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      1281
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/real-madrid-640.webp",
+        "width": 640,
+        "height": 427
+      },
+      "1280": {
+        "src": "/media/real-madrid-1280.webp",
+        "width": 1280,
+        "height": 854
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYABAAPwForE8rJaQiMAgBYCAJaACdL1yVgIxtTHuoDqtoBKgA3hVYNKcQN9UcoYrmLbZRjDg8kLRrLsh5YbnjRzSCGjXvVNGvQqZiRXV15unR3+e0iUPEpT8akZZtyrZjUt5c9Q+4TKdBZeK1soAY0Gp9XR9vsUC5r8ntHf1s2jcjHEpfH5zUULhegAAA"
+  },
+  "real-madrid-action": {
+    "id": "real-madrid-action",
+    "title": "File:Al Jazira Club v Real Madrid CF, 13 December 2017 - 07.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Jazira_Club_v_Real_Madrid_CF,_13_December_2017_-_07.jpg",
+    "artist": "Hadi Abyar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      800,
+      557
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/real-madrid-action-640.webp",
+        "width": 640,
+        "height": 446
+      },
+      "1280": {
+        "src": "/media/real-madrid-action-1280.webp",
+        "width": 800,
+        "height": 557
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACQBACdASoYABEAPwF0sFKrJqQiqAqpYCAJQAAF1u2G8s5fBrUqyTU95aESMCAA/sxku53+Lr4m9c/G5d5RjeBc7l1myxU5WYsr4k9wbJ2gXPkmKF4glBFxIhCIPOfNXn0q3bXV9Xrkrv3URjQn2899PcCfTmuE+YIB36DJyT4tTjMZAARcSdedVwAj646l1cWwfUMMCBTYQv5oYDRyBytfwt1id5/ZTC53xMC9pO/HMHB24iAAAA=="
+  },
+  "juventus": {
+    "id": "juventus",
+    "title": "File:Cristiano-ronaldo-juventus-2019 (cropped).jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano-ronaldo-juventus-2019_(cropped).jpg",
+    "artist": "Original:  Anton Zaitsev\nDerivative work:  WikiGusta",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      502,
+      900
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/juventus-640.webp",
+        "width": 502,
+        "height": 900
+      },
+      "1280": {
+        "src": "/media/juventus-1280.webp",
+        "width": 502,
+        "height": 900
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoNABgAPwFqrE6rJiQiMAgBYCAJZgDE3agB2TwsajKNwktUm0CAAP7MY6dyDkJslMG5RG846iedrQJoS7o2QFNAneXlqr8frTEJwUCpCsOkDr0XWD6bQtrK00NIfyCQ9HKG1r2gZV787BmRW1aNPE/czOn40hH24xDFc/yz1K8d9rlr4zev+HsOL59wiSm3W2vg1D97xPgAAA=="
+  },
+  "al-nassr": {
+    "id": "al-nassr",
+    "title": "File:Cristiano Ronaldo with Al Nassr, 19 September 2023 - 23.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_with_Al_Nassr,_19_September_2023_-_23.jpg",
+    "artist": "Mehdi Marizad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1050,
+      700
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/al-nassr-640.webp",
+        "width": 640,
+        "height": 427
+      },
+      "1280": {
+        "src": "/media/al-nassr-1280.webp",
+        "width": 1050,
+        "height": 700
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQAwCdASoYABAAPwFqrE6rJiQiMAgBYCAJQBibAlWJZQMFWhgAAP0dGjOjF++m3z7PRLInHM1X0k9uDcaeD0lExKL2REMOVEc1zM44/rs7d207O559J3MaY1+w0OfFpbHNH1nHjZ1kKUtUxO3+BIv7tv/ZJNoAAAA="
+  },
+  "ballon-dor": {
+    "id": "ballon-dor",
+    "title": "File:Cristiano Ronaldo's 2008 Ballon d'Or trophy, Real Madrid Museum, Santiago Bernabéu, Madrid, Spain (Ank Kumar, Infosys Limited) 01.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo%27s_2008_Ballon_d%27Or_trophy,_Real_Madrid_Museum,_Santiago_Bernab%C3%A9u,_Madrid,_Spain_(Ank_Kumar,_Infosys_Limited)_01.jpg",
+    "artist": "Ank Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP; presentation crops are applied in CSS.",
+    "originalSize": [
+      1920,
+      2880
+    ],
+    "variants": {
+      "640": {
+        "src": "/media/ballon-dor-640.webp",
+        "width": 640,
+        "height": 960
+      },
+      "1280": {
+        "src": "/media/ballon-dor-1280.webp",
+        "width": 1067,
+        "height": 1600
+      }
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoQABgAPwFqrU6rJiQiMAgBYCAJQAALvc5uCiGNljEk4AAA/mAVnHUg4VKA60DIr46dEaiP6+P1cxGFH/JAd5HTWJ3CBnF1zJFMbzGw1arjCJfQlvApWQBLtibx39sLBZUQ4b7cUmH6rAlYkMAAAA=="
+  }
+}

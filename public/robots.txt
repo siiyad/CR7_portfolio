@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cr7-the-legacy.vercel.app/sitemap.xml
