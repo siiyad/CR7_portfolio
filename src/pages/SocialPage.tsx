@@ -1,38 +1,61 @@
+import { PageMasthead } from '../components/layout/PageMasthead'
 import { SocialGrid } from '../components/social/SocialGrid'
-import { Reveal } from '../components/ui/Reveal'
+import { socialAccounts } from '../data/social'
 import { useSeo } from '../hooks/useSeo'
 
 export default function SocialPage() {
   useSeo({
-    title: 'Official channels · CR7 — The Legacy',
+    title: 'Official channels · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s verified official social-media destinations, with safe external links and no stale follower snapshots.',
+      'Verified official Cristiano Ronaldo channels: Instagram, X, Facebook, YouTube and his official website. No fan accounts, no stale follower counts.',
     canonicalPath: '/social',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <section className="section" style={{ paddingTop: 'calc(var(--header-h) + 3rem)' }}>
+    <main id="main-content" className="page page--archive">
+      <PageMasthead
+        eyebrow="The archive"
+        index="Channels"
+        title={
+          <>
+            Official
+            <br />
+            <span className="text-serif">channels.</span>
+          </>
+        }
+        lede="Six verified destinations. No fan accounts, no aggregator pages, no hard-coded follower numbers that would be stale before the next deployment."
+        meta={
+          <>
+            <div>
+              <strong>{socialAccounts.length}</strong>
+              <span>Verified destinations</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>Follower snapshots</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Opened at source</span>
+            </div>
+          </>
+        }
+      />
+
+      <section className="section section--tight">
         <div className="container">
-          <Reveal>
-            <span className="eyebrow">Verified destinations</span>
-            <h1 className="page-title" style={{ marginTop: '0.8rem' }}>
-              Official channels
-            </h1>
-            <p className="lede" style={{ marginTop: '1.4rem' }}>
-              Only public accounts and destinations are listed. No follower counts are displayed, because
-              platform totals are live metrics and old snapshots would be misleading.
+          <SocialGrid accounts={socialAccounts} />
+          <div className="social-foot">
+            <p>
+              Every link opens in a new tab with <code>rel=&quot;noreferrer noopener external&quot;</code>.
+              Accounts were checked against the official destinations on 11 December 2026. Live
+              follower counts are deliberately omitted.
             </p>
-          </Reveal>
-
-          <div style={{ marginTop: '2.5rem' }}>
-            <SocialGrid />
+            <p>
+              A verification badge on a social platform is not an editorial endorsement of every post.
+              This page is a directory, not an embedded feed.
+            </p>
           </div>
-
-          <p className="source-note">
-            External accounts open in a new tab. The official website is included as the independent,
-            non-social destination for commercial and career information.
-          </p>
         </div>
       </section>
     </main>

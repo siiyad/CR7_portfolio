@@ -1,16 +1,33 @@
+import type { ReactNode } from 'react'
+
 interface SectionHeadingProps {
   eyebrow: string
-  title: string
-  description?: string
-  id?: string
+  title: ReactNode
+  body?: ReactNode
+  align?: 'start' | 'center'
+  index?: string
+  action?: ReactNode
 }
 
-export function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  body,
+  align = 'start',
+  index,
+  action,
+}: SectionHeadingProps) {
   return (
-    <div className="section-heading">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 id={id}>{title}</h2>
-      {description ? <p>{description}</p> : null}
-    </div>
+    <header className={`section-heading section-heading--${align}`}>
+      <div className="section-heading__meta">
+        {index ? <span className="section-heading__index">{index}</span> : null}
+        <span className="eyebrow">{eyebrow}</span>
+      </div>
+      <div className="section-heading__main">
+        <h2>{title}</h2>
+        {body ? <p className="section-heading__body">{body}</p> : null}
+      </div>
+      {action ? <div className="section-heading__action">{action}</div> : null}
+    </header>
   )
 }

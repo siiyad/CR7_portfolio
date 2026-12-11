@@ -1,177 +1,187 @@
-import { Link } from 'react-router-dom'
-import type { CSSProperties } from 'react'
-import { ArrowRight, Compass, Layers } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
-import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { ArchiveLinkCard } from '../components/media/ArchiveVideo'
 import { chapterMap } from '../data/chapters'
+import { teamAchievements } from '../data/achievements'
+import { getArchiveLinksForChapter } from '../data/videos'
 import { useSeo } from '../hooks/useSeo'
 
-const seasons = [
+const juventusSeasons = [
   {
-    label: '2018—19',
-    appearances: 43,
+    season: '2018—19',
     goals: 28,
-    detail: 'Serie A title in his first Italian season.',
+    apps: 43,
+    note: 'Serie A in the first season. The Supercoppa follows in January 2019.',
   },
   {
-    label: '2019—20',
-    appearances: 46,
+    season: '2019—20',
     goals: 37,
-    detail: 'Second Serie A title and a Juventus-era career high.',
+    apps: 46,
+    note: 'A career-high season in Turin; a second consecutive Serie A title.',
   },
   {
-    label: '2020—21',
-    appearances: 44,
+    season: '2020—21',
     goals: 36,
-    detail: 'Coppa Italia, Supercoppa and the Serie A scoring title.',
-  },
-  {
-    label: '2021—22',
-    appearances: 1,
-    goals: 0,
-    detail: 'A single appearance before the return to Manchester United.',
-  },
-]
-
-const records = [
-  {
-    title: '101 Juventus goals',
-    detail: 'Across 134 official appearances, including Serie A, Coppa Italia and Champions League.',
-  },
-  {
-    title: 'Fastest to ten Juventus goals',
-    detail: 'Reached in 16 official appearances after arriving in Turin.',
-  },
-  {
-    title: 'Serie A top scorer',
-    detail: '29 goals in 2020—21, finishing as Italy’s leading league scorer.',
-  },
-  {
-    title: 'Five domestic trophies',
-    detail: 'Two Serie A titles, one Coppa Italia and two Supercoppa Italiana wins.',
+    apps: 45,
+    note: 'Capocannoniere, the Coppa Italia and a second Supercoppa.',
   },
 ]
 
 export default function JuventusPage() {
+  const chapter = chapterMap.juventus
+  const honours = teamAchievements.filter((item) => item.chapter === 'juventus')
+
   useSeo({
-    title: 'Juventus · CR7 — The Legacy',
+    title: 'Juventus · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s Juventus chapter: 101 goals in 134 appearances, two Serie A titles, the Coppa Italia and Italian individual records.',
+      'The Turin chapter: 134 appearances, 101 goals, two Serie A titles, the Coppa Italia and the 2020–21 Capocannoniere.',
     canonicalPath: '/juventus',
   })
 
   return (
-    <main className="page-shell minimal-dark" id="main-content">
-      <ChapterHero chapter={chapterMap.juventus} />
+    <main id="main-content" className="page page--juventus">
+      <ChapterHero chapter={chapter} />
 
-      <section className="section" aria-labelledby="juventus-record">
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">
-              <Compass size={15} aria-hidden="true" /> Serie A challenge
-            </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.6vw, 3.1rem)', marginTop: '0.8rem' }} id="juventus-record">
-              A new league, same conclusion
+      <section className="section juve-monolith">
+        <div className="container juve-monolith__grid">
+          <div className="juve-monolith__figure" aria-hidden="true">
+            <span>101</span>
+            <small>goals</small>
+          </div>
+
+          <div className="juve-monolith__copy">
+            <span className="eyebrow">Turin · 2018 — 2021</span>
+            <h2 className="display-lg">
+              Less noise.
+              <br />
+              <span className="text-serif">More precision.</span>
             </h2>
-            <p className="lede" style={{ marginTop: '1.3rem' }}>
-              Juventus demanded positional control and a smaller margin for error. Ronaldo adapted by moving
-              into the penalty area and winning domestic honours with clinical consistency.
+            <p className="drop-cap">
+              Juventus was the chapter of adaptation. A forward who had spent nine years as the
+              centre of Madrid’s universe arrived in a league built on structure, and had to learn to
+              live inside it.
             </p>
-            <div className="jersey-strip" style={{ marginTop: '1.8rem' }}>
-              <div
-                className="jersey"
-                style={{ '--swatch': '#f6f3ec', '--swatch-ink': '#040404' } as CSSProperties}
-              >
-                2018—21 Home
-                <small>Black & white</small>
-              </div>
-              <div
-                className="jersey"
-                style={{ '--swatch': '#040404', '--swatch-ink': '#f6f3ec' } as CSSProperties}
-              >
-                2018—21 Away
-                <small>Dark Juventus identity</small>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
+            <p>
+              The result was not a decline but a recalibration: 101 goals in 134 appearances, two
+              Serie A titles, a Coppa Italia, two Supercoppe and the 2020—21 Capocannoniere. The
+              black-and-white chapter is quieter than Madrid. It is not smaller.
+            </p>
+          </div>
+
+          <div className="juve-monolith__media">
             <EditorialImage
               assetId="juventus"
-              alt="Cristiano Ronaldo in a Juventus shirt during the 2019—20 season."
+              alt="Cristiano Ronaldo in a Juventus shirt during the 2019–20 season."
+              caption="Turin, 2019–20: 37 goals in a single Juventus season."
               ratio="4 / 5"
-              objectPosition="50% 12%"
+              sizes="(max-width: 1024px) 100vw, 30vw"
             />
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="juventus-seasons">
+      <section className="section juve-season-grid">
         <div className="container">
-          <SectionHeading
-            eyebrow="Season record"
-            title="Four years, 101 goals"
-            description="The all-competition totals show why Turin was a chapter of precision rather than noise."
-            id="juventus-seasons"
-          />
-          <div className="grid-2">
-            {seasons.map((season, index) => (
-              <Reveal key={season.label} delay={index * 0.05}>
-                <article className="card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
-                    <h3>{season.label}</h3>
-                    <span className="trophy-count">
-                      {season.goals} goals / {season.appearances} apps
-                    </span>
-                  </div>
-                  <p style={{ marginTop: '0.75rem' }}>{season.detail}</p>
-                </article>
-              </Reveal>
+          <header className="juve-season-grid__head">
+            <span className="eyebrow">Season by season</span>
+            <h2 className="display-md">Three seasons. One hundred and one goals.</h2>
+          </header>
+
+          <div className="juve-season-grid__table" role="table" aria-label="Juventus seasons">
+            <div className="juve-season-grid__row juve-season-grid__row--head" role="row">
+              <span role="columnheader">Season</span>
+              <span role="columnheader">Apps</span>
+              <span role="columnheader">Goals</span>
+              <span role="columnheader">Context</span>
+            </div>
+            {juventusSeasons.map((season) => (
+              <div className="juve-season-grid__row" role="row" key={season.season}>
+                <span role="cell" className="juve-season-grid__season">
+                  {season.season}
+                </span>
+                <span role="cell">{season.apps}</span>
+                <span role="cell" className="juve-season-grid__goals">
+                  {season.goals}
+                </span>
+                <span role="cell">{season.note}</span>
+              </div>
+            ))}
+            <div className="juve-season-grid__row juve-season-grid__row--total" role="row">
+              <span role="cell">Total</span>
+              <span role="cell">134</span>
+              <span role="cell">101</span>
+              <span role="cell">All senior competitions</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="juve-archive-plate">
+        <div className="container juve-archive-plate__grid">
+          <div>
+            <span className="eyebrow">The honours</span>
+            <h2 className="display-md">
+              Five trophies,
+              <br />
+              <span className="text-serif">in three years.</span>
+            </h2>
+            <ul className="juve-honours">
+              {honours.map((honour) => (
+                <li key={honour.id}>
+                  <span className="juve-honours__count">×{honour.count}</span>
+                  <span className="juve-honours__name">{honour.name}</span>
+                  <span className="juve-honours__years">{honour.years.join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="juve-archive-plate__note">
+            <span className="juve-archive-plate__label">Tactical note</span>
+            <p>
+              The Juventus years are often reduced to a single question about Champions League
+              outcomes. That framing misses the chapter’s actual shape: a serial winner adapting his
+              game to a different league, and still scoring at a rate that placed him at the top of
+              Serie A.
+            </p>
+            <p>
+              No hypothetical trophy is counted. The five official honours above are the full team
+              record of the spell.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.juventus.com/"
+              target="_blank"
+              rel="noreferrer noopener external"
+            >
+              Juventus official site <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="juve-archive">
+        <div className="container">
+          <div className="archive-head">
+            <div>
+              <span className="eyebrow">Official archive</span>
+              <h2 id="juve-archive" className="display-md">
+                The Turin tape.
+              </h2>
+            </div>
+            <p>Official club footage, opened at the source.</p>
+          </div>
+          <div className="archive-links">
+            {getArchiveLinksForChapter('juventus').map((link) => (
+              <ArchiveLinkCard key={link.id} link={link} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="juventus-records">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Turin records"
-            title="What Juventus proved"
-            description="The Italian chapter did not need spectacle. It needed output, adaptation and trophies."
-            id="juventus-records"
-          />
-          <div className="grid-2">
-            {records.map((record, index) => (
-              <Reveal key={record.title} delay={index * 0.05}>
-                <article className="card">
-                  <span className="card__icon">
-                    <Layers size={20} aria-hidden="true" />
-                  </span>
-                  <h3>{record.title}</h3>
-                  <p>{record.detail}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="next-alnassr">
-        <div className="container card" style={{ display: 'grid', gap: '1.2rem' }}>
-          <span className="eyebrow">Next chapter</span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }} id="next-alnassr">
-            Al Nassr: the current chapter
-          </h2>
-          <p className="lede">
-            After Old Trafford, Riyadh became the next stage for records, leadership and a league title.
-          </p>
-          <Link to="/al-nassr" className="btn btn--gold" style={{ justifySelf: 'start' }}>
-            Open Al Nassr
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <ChapterNav current="juventus" />
     </main>
   )
 }

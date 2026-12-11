@@ -4,32 +4,33 @@ import { useSeo } from '../hooks/useSeo'
 
 export default function NotFoundPage() {
   useSeo({
-    title: 'Page not found · CR7 — The Legacy',
-    description: 'The requested CR7 — The Legacy route does not exist.',
+    title: 'Not found · CR7 — The Standard',
+    description: 'This page is not part of the CR7 archive.',
     canonicalPath: '/404',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <section className="section" style={{ paddingTop: 'calc(var(--header-h) + 6rem)' }}>
-        <div className="container">
-          <span className="eyebrow">404</span>
-          <h1 className="display-title">Out of play</h1>
-          <p className="lede" style={{ marginTop: '1.4rem' }}>
-            This route is not part of the CR7 legacy. Return to the Portugal-first experience and continue
-            from there.
-          </p>
-          <div className="hero-actions">
-            <Link to="/" className="btn btn--gold">
-              Back to the beginning
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <Link to="/timeline" className="btn btn--ghost">
-              Career timeline
-            </Link>
-          </div>
+    <main id="main-content" className="page not-found">
+      <div className="container not-found__inner">
+        <span className="eyebrow">404 · Outside the archive</span>
+        <h1 className="display-xl">
+          This page
+          <br />
+          <span className="text-serif">left the record.</span>
+        </h1>
+        <p>
+          The address does not match a chapter or an archive page. The documentary itself is still
+          intact.
+        </p>
+        <div className="not-found__actions">
+          <Link to="/" className="button button--solid">
+            Return to the opening <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link to="/timeline" className="button button--ghost">
+            Open the timeline
+          </Link>
         </div>
-      </section>
+      </div>
     </main>
   )
 }

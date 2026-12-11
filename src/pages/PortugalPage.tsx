@@ -1,212 +1,235 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Flag, Globe, Medal, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
-import { chapterMap } from '../data/chapters'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
+import { VerifiedFilm, ArchiveLinkCard } from '../components/media/ArchiveVideo'
+import { FreshnessStamp } from '../components/ui/FreshnessStamp'
 import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
-import { StatCounter } from '../components/ui/StatCounter'
+import { chapterMap } from '../data/chapters'
+import { getArchiveLinksForChapter, verifiedVideos } from '../data/videos'
 import { useSeo } from '../hooks/useSeo'
 
-const tournaments = [
+const chronicle = [
   {
-    title: 'UEFA EURO 2004',
-    result: 'Runner-up',
-    detail: 'The home tournament that introduced the 19-year-old to world football.',
-    tone: 'silver',
+    year: '2003',
+    title: 'A debut at nineteen',
+    body: 'The senior Portugal debut arrives against Kazakhstan on 20 August 2003. A 23-year international career begins without ceremony.',
   },
   {
-    title: 'FIFA World Cup 2006',
-    result: 'Fourth place',
-    detail: 'A young Portugal side reaches the semi-final in Germany.',
-    tone: 'participation',
+    year: '2004',
+    title: 'A final at home',
+    body: 'Portugal reach the EURO 2004 final on home soil. Greece win it. The teenager leaves the tournament as a senior international with a first major final behind him.',
   },
   {
-    title: 'UEFA EURO 2012',
-    result: 'Semi-final',
-    detail: 'Joint top scorer with three goals and a place in the team of the tournament.',
-    tone: 'participation',
+    year: '2006',
+    title: 'The first World Cup',
+    body: 'A first World Cup appearance in Germany, a first World Cup goal, and a run to the semi-finals. The international stage is no longer unfamiliar.',
   },
   {
-    title: 'UEFA EURO 2016',
-    result: 'Winner',
-    detail: 'Portugal’s first major international trophy, won in Paris against France.',
-    tone: 'gold',
+    year: '2016',
+    title: 'Paris, and the trophy',
+    body: 'Portugal win UEFA EURO 2016, beating France in the final at the Stade de France. Ronaldo lifts the first major trophy of his international career.',
   },
   {
-    title: 'UEFA Nations League 2019',
-    result: 'Winner',
-    detail: 'Portugal beat the Netherlands in Porto to win the inaugural edition.',
-    tone: 'gold',
+    year: '2019',
+    title: 'The Nations League, at home',
+    body: 'The first UEFA Nations League title is won in Portugal. Two years later he becomes the men’s all-time international top scorer.',
   },
   {
-    title: 'UEFA EURO 2020',
-    result: 'Round of 16',
-    detail: 'Five goals make Ronaldo the tournament’s Golden Boot winner.',
-    tone: 'award',
+    year: '2022',
+    title: 'A fifth World Cup',
+    body: 'In Qatar he becomes the first male player to score at five World Cups. Portugal’s tournament ends in the quarter-finals.',
   },
   {
-    title: 'FIFA World Cup 2022',
-    result: 'Quarter-final',
-    detail: 'He becomes the first male player to score in five World Cups.',
-    tone: 'record',
+    year: '2025',
+    title: 'A second Nations League',
+    body: 'Portugal win the 2024–25 UEFA Nations League, adding a third major international trophy to the chapter.',
   },
   {
-    title: 'UEFA Nations League 2025',
-    result: 'Winner',
-    detail: 'Portugal beat Spain on penalties after a 2—2 final in Munich.',
-    tone: 'gold',
-  },
-  {
-    title: 'FIFA World Cup 2026',
-    result: 'Sixth World Cup',
-    detail: 'Five appearances and three goals in North America complete the international journey.',
-    tone: 'record',
-  },
-  {
-    title: 'Portugal retirement',
-    result: '5 November 2026',
-    detail: 'The senior international chapter ends after 234 caps and 146 goals.',
-    tone: 'record',
+    year: '2026',
+    title: 'A sixth World Cup',
+    body: 'A sixth World Cup appearance — 2006, 2010, 2014, 2018, 2022 and 2026 — and the first male player to score at six World Cups. The international chapter reaches its final page.',
   },
 ]
 
 export default function PortugalPage() {
+  const chapter = chapterMap.portugal
+
   useSeo({
-    title: 'Portugal · CR7 — The Legacy',
+    title: 'Portugal · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s complete Portugal legacy: 234 caps, 146 goals, EURO 2016, two Nations League titles and six World Cups.',
+      'Twenty-three years, 234 caps and 146 goals: Cristiano Ronaldo’s Portugal career, from EURO 2004 to the 2026 World Cup and his international retirement.',
     canonicalPath: '/portugal',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <ChapterHero chapter={chapterMap.portugal}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-          <span className="chip">International chapter concluded</span>
-          <span className="chip">Retired 5 November 2026</span>
-        </div>
+    <main id="main-content" className="page page--portugal">
+      <ChapterHero chapter={chapter}>
+        <a className="button button--solid" href="#farewell">
+          The farewell <ArrowDownIcon />
+        </a>
       </ChapterHero>
 
-      <section className="section" aria-labelledby="record">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Permanent record"
-            title="A Portugal career without precedent"
-            description="The record is separated into participation, victories, individual tournament awards and all-time marks."
-            id="record"
+      <section className="section section--tight">
+        <div className="container chronicle-intro">
+          <span className="eyebrow">2003 — 2026 · The chronicle</span>
+          <h2 className="display-lg">
+            The longest chapter
+            <br />
+            <span className="text-serif">was never the quietest.</span>
+          </h2>
+          <p>
+            Portugal is the through-line. It runs across every club, every transfer and every
+            season — a national shirt worn for twenty-three years, through six World Cups and three
+            major finals won.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container chronicle">
+          {chronicle.map((entry, index) => (
+            <Reveal key={entry.year} delay={index * 0.03}>
+              <article className="chronicle__row">
+                <span className="chronicle__year">{entry.year}</span>
+                <div className="chronicle__copy">
+                  <h3>{entry.title}</h3>
+                  <p>{entry.body}</p>
+                </div>
+                <span className="chronicle__mark" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="portugal-plate">
+        <div className="container portugal-plate__grid">
+          <EditorialImage
+            assetId="portugal-hero"
+            alt="Cristiano Ronaldo in a Portugal national-team shirt."
+            caption="Portugal, 2003—2026. The international record: 234 caps, 146 goals."
+            ratio="4 / 5"
+            sizes="(max-width: 900px) 100vw, 48vw"
           />
-          <div className="stat-grid">
-            <StatCounter value={234} label="Senior caps" detail="Men’s world record." accent />
-            <StatCounter value={146} label="Senior goals" detail="Men’s world record." accent />
-            <StatCounter value={3} label="Major titles" detail="EURO 2016 · Nations League 2019 & 2025." />
-            <StatCounter value={141} label="International victories" detail="Men’s world record." />
-            <StatCounter value={6} label="World Cups" detail="2006—2026." />
-            <StatCounter value={10} label="Portugal hat-tricks" detail="Official senior matches." />
+          <div className="portugal-plate__copy">
+            <span className="eyebrow">The international record</span>
+            <h2 className="display-md">The numbers are the ending, not the story.</h2>
+            <dl className="portugal-plate__figures">
+              <div>
+                <dd>234</dd>
+                <dt>Senior caps · men’s world record</dt>
+              </div>
+              <div>
+                <dd>146</dd>
+                <dt>International goals · men’s world record</dt>
+              </div>
+              <div>
+                <dd>3</dd>
+                <dt>Major international titles</dt>
+              </div>
+              <div>
+                <dd>10</dd>
+                <dt>Documented senior Portugal hat-tricks</dt>
+              </div>
+            </dl>
+            <FreshnessStamp />
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="tournaments">
+      <section className="section" id="farewell">
+        <div className="container farewell-page">
+          <header className="farewell-page__head">
+            <span className="eyebrow">Epilogue · 5 November 2026</span>
+            <h2 className="display-xl">
+              23 years
+              <br />
+              <span className="text-serif">in red &amp; green.</span>
+            </h2>
+          </header>
+
+          <div className="farewell-page__body">
+            <div className="farewell-page__text">
+              <p className="lede">
+                On 5 November 2026, Cristiano Ronaldo announced his retirement from international
+                football. It ended a Portugal career that began in 2003 and closed with 234 caps and
+                146 goals — both men’s world records.
+              </p>
+              <p>
+                The distinction is essential: this was retirement from the Portugal national team,
+                not from professional club football. The Al Nassr chapter remains active, under a
+                contract through June 2027.
+              </p>
+              <p>
+                The farewell was published by his own channel on the same day. It is embedded here
+                with its native controls, not wrapped in a custom player that pretends to control
+                someone else’s film.
+              </p>
+              <div className="farewell-page__facts">
+                <div>
+                  <Check size={14} aria-hidden="true" />
+                  <span>International retirement only</span>
+                </div>
+                <div>
+                  <Check size={14} aria-hidden="true" />
+                  <span>Club career continues at Al Nassr</span>
+                </div>
+                <div>
+                  <Check size={14} aria-hidden="true" />
+                  <span>234 caps · 146 goals · six World Cups</span>
+                </div>
+              </div>
+            </div>
+
+            <VerifiedFilm video={verifiedVideos[0]} posterAsset="portugal-action" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="portugal-archive">
         <div className="container">
-          <SectionHeading
-            eyebrow="Tournament ledger"
-            title="Every major international chapter"
-            description="Victories, runs and awards are clearly labelled. Reaching a tournament is not the same as winning it."
-            id="tournaments"
-          />
-          <div className="grid-3">
-            {tournaments.map((tournament, index) => (
-              <Reveal key={tournament.title} delay={index * 0.035}>
-                <article className="card">
-                  <span className="card__icon">
-                    {tournament.tone === 'gold' ? (
-                      <Medal size={20} aria-hidden="true" />
-                    ) : tournament.tone === 'record' ? (
-                      <ShieldCheck size={20} aria-hidden="true" />
-                    ) : (
-                      <Flag size={20} aria-hidden="true" />
-                    )}
-                  </span>
-                  <span className="chip" style={{ marginBottom: '1rem' }}>
-                    {tournament.result}
-                  </span>
-                  <h3>{tournament.title}</h3>
-                  <p>{tournament.detail}</p>
-                </article>
-              </Reveal>
+          <div className="archive-head">
+            <div>
+              <span className="eyebrow">Official archive</span>
+              <h2 id="portugal-archive" className="display-md">
+                Watch at the source.
+              </h2>
+            </div>
+            <p>
+              Every destination below belongs to the organisation that produced the footage. Nothing
+              is re-hosted and no video ID is invented.
+            </p>
+          </div>
+          <div className="archive-links">
+            {getArchiveLinksForChapter('portugal').map((link) => (
+              <ArchiveLinkCard key={link.id} link={link} />
             ))}
           </div>
+          <div className="inline-cta">
+            <Link className="text-link" to="/timeline">
+              Place the farewell in the full chronology <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <a
+              className="text-link"
+              href="https://www.fpf.pt/"
+              target="_blank"
+              rel="noreferrer noopener external"
+            >
+              Portuguese Football Federation <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="captaincy">
-        <div className="container split">
-          <Reveal>
-            <span className="eyebrow">Captain and standard</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.6vw, 3.1rem)', marginTop: '0.8rem' }} id="captaincy">
-              From teenager to permanent captain
-            </h2>
-            <ul className="milestone-list" style={{ marginTop: '1.6rem' }}>
-              <li>
-                <time>20 Aug 2003</time>
-                <div>
-                  <strong>Senior debut against Kazakhstan</strong>
-                  <p>The first of 234 senior international appearances.</p>
-                </div>
-              </li>
-              <li>
-                <time>2008</time>
-                <div>
-                  <strong>Captaincy era</strong>
-                  <p>Ronaldo assumes sustained leadership of Portugal after EURO 2008.</p>
-                </div>
-              </li>
-              <li>
-                <time>5 Sep 2024</time>
-                <div>
-                  <strong>900 senior career goals</strong>
-                  <p>A goal against Croatia brings his competitive club and country total to 900.</p>
-                </div>
-              </li>
-              <li>
-                <time>5 Nov 2026</time>
-                <div>
-                  <strong>International retirement</strong>
-                  <p>The Portugal chapter closes, with every record permanently accessible.</p>
-                </div>
-              </li>
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <EditorialImage
-              assetId="portugal-action"
-              alt="Cristiano Ronaldo during an international match in his later Portugal career."
-              ratio="4 / 3"
-              objectPosition="50% 25%"
-            />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="next-chapter">
-        <div className="container card" style={{ display: 'grid', gap: '1.2rem' }}>
-          <span className="eyebrow">
-            <Globe size={15} aria-hidden="true" /> Continue the story
-          </span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }} id="next-chapter">
-            Where it began: Sporting CP
-          </h2>
-          <p className="lede">
-            Before the captaincy and the world records, there was one season in Lisbon that set the route to
-            Old Trafford.
-          </p>
-          <Link to="/sporting-cp" className="btn btn--gold" style={{ justifySelf: 'start' }}>
-            Open Sporting CP
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <ChapterNav current="portugal" />
     </main>
   )
+}
+
+function ArrowDownIcon() {
+  return <ArrowRight size={15} aria-hidden="true" className="icon-rotate-90" />
 }

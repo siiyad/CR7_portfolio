@@ -9,18 +9,21 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
+    "data:refresh": "tsx scripts/refresh-ronaldo-data.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@react-three/fiber": "^9.4.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.5",
-    "three": "^0.181.0"
+    "three": "^0.181.0",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -31,6 +34,7 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@types/three": "^0.181.0",
+    "@vercel/node": "^39.0.1",
     "@vitejs/plugin-react": "^5.1.0",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",

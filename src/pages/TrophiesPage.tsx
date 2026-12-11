@@ -1,42 +1,61 @@
+import { PageMasthead } from '../components/layout/PageMasthead'
 import { TrophyRoom } from '../components/trophies/TrophyRoom'
-import { EditorialImage } from '../components/media/EditorialImage'
-import { Reveal } from '../components/ui/Reveal'
+import { FreshnessStamp } from '../components/ui/FreshnessStamp'
+import { teamAchievements, individualAchievements, sumTrophyCount } from '../data/achievements'
 import { useSeo } from '../hooks/useSeo'
 
 export default function TrophiesPage() {
+  const teamTotal = sumTrophyCount(teamAchievements)
+
   useSeo({
-    title: 'Trophy room · CR7 — The Legacy',
+    title: 'Trophy room · CR7 — The Standard',
     description:
-      'Filter Cristiano Ronaldo’s 36 official team trophies and grouped individual awards by club, Portugal, year and competition.',
+      'The complete Cristiano Ronaldo trophy room: 36 official team honours by club and competition, plus individual awards, with seasons and chapter links.',
     canonicalPath: '/trophy-room',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <section className="section" style={{ paddingTop: 'calc(var(--header-h) + 3rem)' }}>
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">Digital museum</span>
-            <h1 className="page-title" style={{ marginTop: '0.8rem' }}>
-              The trophy room
-            </h1>
-            <p className="lede" style={{ marginTop: '1.4rem' }}>
-              Thirty-six official team honours, five Ballons d’Or, seven Champions League scoring titles and
-              four European Golden Shoes — all organized, filterable and separated by category.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <EditorialImage
-              assetId="ballon-dor"
-              alt="Cristiano Ronaldo’s 2008 Ballon d’Or trophy displayed in the Real Madrid museum."
-              ratio="4 / 3"
-              objectPosition="50% 35%"
-            />
-          </Reveal>
+    <main id="main-content" className="page page--archive">
+      <PageMasthead
+        eyebrow="The archive"
+        index="Honours"
+        title={
+          <>
+            The trophy
+            <br />
+            <span className="text-serif">room.</span>
+          </>
+        }
+        lede="Thirty-six official team honours, separated by club, competition and season. Individual awards are held in a separate ledger and are never folded into the team total."
+        meta={
+          <>
+            <div>
+              <strong>{teamTotal}</strong>
+              <span>Team honours</span>
+            </div>
+            <div>
+              <strong>{individualAchievements.length}</strong>
+              <span>Individual entries</span>
+            </div>
+            <div>
+              <strong>{teamAchievements.length}</strong>
+              <span>Trophy records</span>
+            </div>
+          </>
+        }
+      />
+
+      <section className="section section--tight">
+        <div className="container">
+          <TrophyRoom />
+          <FreshnessStamp className="trophy-room__stamp" />
+          <p className="archive-footnote">
+            Counting rules: official senior team honours only. Runner-up finishes, friendlies,
+            exhibition tournaments and unofficial competitions are excluded. The 2025—26 Saudi Pro
+            League title is included; the active season is otherwise not projected forward.
+          </p>
         </div>
       </section>
-
-      <TrophyRoom />
     </main>
   )
 }

@@ -1,281 +1,205 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import type { CSSProperties } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Crown, Shield } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
+import { ArchiveLinkCard } from '../components/media/ArchiveVideo'
 import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
 import { chapterMap } from '../data/chapters'
+import { teamAchievements } from '../data/achievements'
+import { getArchiveLinksForChapter } from '../data/videos'
 import { useSeo } from '../hooks/useSeo'
 
-interface MadridSeason {
-  id: string
-  label: string
-  appearances: number
-  goals: number
-  league: string
-  narrative: string
-}
-
-const seasons: MadridSeason[] = [
-  {
-    id: '2009-10',
-    label: '2009—10',
-    appearances: 35,
-    goals: 33,
-    league: 'La Liga',
-    narrative: 'A record-breaking arrival season that immediately resets Madrid’s attacking ceiling.',
-  },
-  {
-    id: '2010-11',
-    label: '2010—11',
-    appearances: 54,
-    goals: 53,
-    league: 'La Liga · Copa del Rey',
-    narrative: 'A 40-goal league campaign and the Copa del Rey final winner against Barcelona.',
-  },
-  {
-    id: '2011-12',
-    label: '2011—12',
-    appearances: 55,
-    goals: 60,
-    league: 'La Liga',
-    narrative: 'The 100-point league title and a 46-goal Pichichi-winning league season.',
-  },
-  {
-    id: '2012-13',
-    label: '2012—13',
-    appearances: 55,
-    goals: 55,
-    league: 'La Liga',
-    narrative: 'Perfect symmetry: 55 appearances, 55 goals and a Supercopa de España win.',
-  },
-  {
-    id: '2013-14',
-    label: '2013—14',
-    appearances: 47,
-    goals: 51,
-    league: 'La Liga · Copa del Rey',
-    narrative: 'La Décima: a Champions League final penalty and 17 goals in Europe’s top competition.',
-  },
-  {
-    id: '2014-15',
-    label: '2014—15',
-    appearances: 54,
-    goals: 61,
-    league: 'La Liga',
-    narrative: 'A career-high 61 Madrid goals, with 48 in La Liga.',
-  },
-  {
-    id: '2015-16',
-    label: '2015—16',
-    appearances: 48,
-    goals: 51,
-    league: 'La Liga',
-    narrative: 'The second Champions League of the cycle, decided by Ronaldo’s final penalty in Milan.',
-  },
-  {
-    id: '2016-17',
-    label: '2016—17',
-    appearances: 46,
-    goals: 42,
-    league: 'La Liga',
-    narrative: 'A domestic and European double, sealed by two goals in the Cardiff final.',
-  },
-  {
-    id: '2017-18',
-    label: '2017—18',
-    appearances: 44,
-    goals: 44,
-    league: 'La Liga',
-    narrative: 'A third consecutive Champions League title completes the four-in-five-season cycle.',
-  },
+const seasons = [
+  { season: '2009—10', goals: 33, note: 'The first season: 33 goals in all competitions.' },
+  { season: '2010—11', goals: 53, note: 'A first Pichichi and a Copa del Rey.' },
+  { season: '2011—12', goals: 60, note: 'La Liga won with a record 100 points.' },
+  { season: '2012—13', goals: 55, note: 'A third straight season above 50 goals.' },
+  { season: '2013—14', goals: 51, note: 'La Décima; 17 goals in one Champions League campaign.' },
+  { season: '2014—15', goals: 61, note: 'A personal season high in Madrid.' },
+  { season: '2015—16', goals: 51, note: 'Undécima — the second Champions League in three years.' },
+  { season: '2016—17', goals: 42, note: 'La Liga and a second consecutive European crown.' },
+  { season: '2017—18', goals: 44, note: 'The three-peat, completed in Kyiv.' },
 ]
 
-const trophies = [
-  { name: 'UEFA Champions League', count: 4, years: ['2013—14', '2015—16', '2016—17', '2017—18'] },
-  { name: 'La Liga', count: 2, years: ['2011—12', '2016—17'] },
-  { name: 'Copa del Rey', count: 2, years: ['2010—11', '2013—14'] },
-  { name: 'Supercopa de España', count: 2, years: ['2012', '2017'] },
-  { name: 'UEFA Super Cup', count: 3, years: ['2014', '2016', '2017'] },
-  { name: 'FIFA Club World Cup', count: 3, years: ['2014', '2016', '2017'] },
+const europeanNights = [
+  { year: '2014', city: 'Lisbon', title: 'La Décima', body: 'Real Madrid win the tenth European Cup. Ronaldo scores in the final against Atlético Madrid.' },
+  { year: '2016', city: 'Milan', title: 'Undécima', body: 'A second Champions League in three seasons, won on penalties against Atlético Madrid.' },
+  { year: '2017', city: 'Cardiff', title: 'Duodécima', body: 'A first successful defence in the modern era; Ronaldo scores twice in the final against Juventus.' },
+  { year: '2018', city: 'Kyiv', title: 'The three-peat', body: 'A third consecutive Champions League title, the fourth of his Madrid career.' },
 ]
 
 export default function MadridPage() {
-  const [activeSeason, setActiveSeason] = useState(seasons[0])
   const chapter = chapterMap['real-madrid']
+  const madridTrophies = teamAchievements.filter((item) => item.chapter === 'real-madrid')
 
   useSeo({
-    title: 'Real Madrid · CR7 — The Legacy',
+    title: 'Real Madrid · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s Real Madrid era: 450 goals in 438 appearances, four Champions League titles and a season-by-season scoring record.',
+      'Nine seasons, 450 goals and four Champions League titles: Cristiano Ronaldo’s Real Madrid career, season by season, with the full honours record.',
     canonicalPath: '/real-madrid',
   })
 
   return (
-    <main className="page-shell light-canvas" id="main-content">
-      <ChapterHero chapter={chapter}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-          <span className="chip">450 goals</span>
-          <span className="chip">4 Champions League titles</span>
-          <span className="chip">9 seasons</span>
-        </div>
-      </ChapterHero>
+    <main id="main-content" className="page page--madrid">
+      <ChapterHero chapter={chapter} />
 
-      <section className="section" aria-labelledby="madrid-record">
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">
-              <Crown size={15} aria-hidden="true" /> The Madrid standard
-            </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.8vw, 3.4rem)', marginTop: '0.8rem' }} id="madrid-record">
-              450 goals became the measure
-            </h2>
-            <p className="lede" style={{ marginTop: '1.4rem' }}>
-              Ronaldo arrived as a world-record signing and left as Real Madrid’s all-time leading scorer. In
-              nine seasons, the club converted continental pressure into a modern dynasty.
-            </p>
-            <div className="stat-grid" style={{ marginTop: '1.7rem' }}>
-              <div className="stat-card">
-                <strong>450</strong>
-                <span>Official goals</span>
-                <p>All senior competitions.</p>
-              </div>
-              <div className="stat-card">
-                <strong>438</strong>
-                <span>Official appearances</span>
-                <p>Nine seasons.</p>
-              </div>
-              <div className="stat-card" data-accent="true">
-                <strong>105</strong>
-                <span>Champions League goals</span>
-                <p>For Real Madrid.</p>
-              </div>
+      <section className="madrid-cinema">
+        <div className="madrid-cinema__media">
+          <img
+            src="/media/real-madrid-1280.webp"
+            alt="Cristiano Ronaldo in Real Madrid colours."
+            width={1280}
+            height={853}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="madrid-cinema__scrim" aria-hidden="true" />
+        <div className="container madrid-cinema__copy">
+          <span className="eyebrow">Santiago Bernabéu · 2009 — 2018</span>
+          <p className="madrid-cinema__figure">450</p>
+          <p className="madrid-cinema__line">
+            goals in 438 official appearances.
+            <br />
+            A club record at the moment of departure.
+          </p>
+          <p className="madrid-cinema__note">
+            Nine seasons. Sixteen major team trophies. Four Ballons d’Or won as a Real Madrid player.
+          </p>
+        </div>
+      </section>
+
+      <section className="section madrid-seasons">
+        <div className="container">
+          <header className="madrid-seasons__head">
+            <div>
+              <span className="eyebrow">The nine seasons</span>
+              <h2 className="display-lg">
+                Consistency
+                <br />
+                <span className="text-serif">as a form of drama.</span>
+              </h2>
             </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <EditorialImage
-              assetId="real-madrid"
-              alt="Cristiano Ronaldo in official Real Madrid competition."
-              priority
-              ratio="4 / 3"
-              objectPosition="50% 20%"
-            />
-          </Reveal>
+            <p>
+              Every season above 30 goals. Four above 50. The Madrid chapter is not built on one
+              explosion but on the refusal to return to normal.
+            </p>
+          </header>
+        </div>
+
+        <div className="madrid-seasons__strip" role="list" aria-label="Real Madrid season by season">
+          {seasons.map((season) => (
+            <article className="season-card" role="listitem" key={season.season}>
+              <span className="season-card__season">{season.season}</span>
+              <span className="season-card__goals">{season.goals}</span>
+              <span className="season-card__label">goals, all competitions</span>
+              <p>{season.note}</p>
+            </article>
+          ))}
+        </div>
+        <div className="container">
+          <p className="madrid-seasons__method">
+            Season totals are all-competition club figures. They sum to 450 and are presented as a
+            verified snapshot rather than live data.
+          </p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="season-explorer">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Season explorer"
-            title="Nine seasons, one relentless curve"
-            description="Select any Madrid season to inspect its all-competition output and defining achievement."
-            id="season-explorer"
-          />
-          <div className="season-tabs" role="tablist" aria-label="Select Real Madrid season">
-            {seasons.map((season) => (
-              <button
-                key={season.id}
-                type="button"
-                role="tab"
-                aria-selected={activeSeason.id === season.id}
-                aria-controls={`season-${season.id}`}
-                onClick={() => setActiveSeason(season)}
-                style={{ '--accent': chapter.accent } as CSSProperties}
-              >
-                {season.label}
-              </button>
-            ))}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSeason.id}
-              id={`season-${activeSeason.id}`}
-              role="tabpanel"
-              className="season-panel"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      <section className="section madrid-europe">
+        <div className="container madrid-europe__grid">
+          <div className="madrid-europe__copy">
+            <span className="eyebrow">European nights</span>
+            <h2 className="display-md">
+              Four finals.
+              <br />
+              <span className="text-serif">Four titles.</span>
+            </h2>
+            <p>
+              The Champions League becomes the spine of the Madrid era: La Décima in 2014, then the
+              first three-peat of the modern competition between 2016 and 2018.
+            </p>
+            <a
+              className="button button--ghost"
+              href="https://www.realmadrid.com/"
+              target="_blank"
+              rel="noreferrer noopener external"
             >
-              <span className="eyebrow">{activeSeason.league}</span>
-              <h3 style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.3rem)', marginTop: '0.75rem' }}>
-                {activeSeason.narrative}
-              </h3>
-              <div className="stat-row">
-                <div className="stat-pill">
-                  <strong>{activeSeason.appearances}</strong> appearances
+              Real Madrid official site <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="madrid-europe__media">
+            <EditorialImage
+              assetId="real-madrid-action"
+              alt="Cristiano Ronaldo in action for Real Madrid in 2017."
+              caption="The European era: four Champions League titles in five seasons."
+              ratio="4 / 3"
+              sizes="(max-width: 980px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+
+        <div className="container">
+          <ol className="europe-list">
+            {europeanNights.map((night) => (
+              <li key={night.year}>
+                <span className="europe-list__year">{night.year}</span>
+                <div>
+                  <h3>
+                    {night.title} <span>· {night.city}</span>
+                  </h3>
+                  <p>{night.body}</p>
                 </div>
-                <div className="stat-pill">
-                  <strong>{activeSeason.goals}</strong> goals
-                </div>
-                <div className="stat-pill">
-                  <strong>{(activeSeason.goals / activeSeason.appearances).toFixed(2)}</strong> goals per match
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="madrid-trophies">
+      <section className="section madrid-honours">
         <div className="container">
-          <SectionHeading
-            eyebrow="White and gold"
-            title="The Madrid trophy constellation"
-            description="Sixteen major honours, including four Champions League titles and three consecutive European crowns."
-            id="madrid-trophies"
-          />
-          <div className="grid-3">
-            {trophies.map((trophy, index) => (
-              <Reveal key={trophy.name} delay={index * 0.04}>
-                <article className="trophy-card">
-                  <div className="trophy-card__top">
-                    <span>{trophy.count} titles</span>
-                    <span className="card__icon" style={{ width: 38, height: 38, marginBottom: 0 }}>
-                      <Shield size={18} aria-hidden="true" />
-                    </span>
-                  </div>
+          <header className="madrid-honours__head">
+            <span className="eyebrow">The honours</span>
+            <h2 className="display-md">Sixteen team trophies. No runner-up counted.</h2>
+          </header>
+          <div className="honours-grid">
+            {madridTrophies.map((trophy, index) => (
+              <Reveal key={trophy.id} delay={index * 0.03}>
+                <article className="honour-card">
+                  <span className="honour-card__count">×{trophy.count}</span>
                   <h3>{trophy.name}</h3>
-                  <div className="trophy-card__years">
-                    {trophy.years.map((year) => (
-                      <span key={year}>{year}</span>
-                    ))}
-                  </div>
+                  <p>{trophy.years.join(' · ')}</p>
+                  <span className="honour-card__desc">{trophy.description}</span>
                 </article>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <EditorialImage
-              assetId="real-madrid-action"
-              alt="Cristiano Ronaldo playing for Real Madrid in the 2017 FIFA Club World Cup."
-              className="section"
-              ratio="16 / 9"
-              objectPosition="50% 24%"
-            />
-          </Reveal>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="next-juventus">
-        <div className="container card" style={{ display: 'grid', gap: '1.2rem' }}>
-          <span className="eyebrow">Next chapter</span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }} id="next-juventus">
-            Juventus: discipline in black and white
-          </h2>
-          <p className="lede">
-            The next test was Serie A — a league built on control, where Ronaldo answered with 101 goals.
-          </p>
-          <Link to="/juventus" className="btn btn--gold" style={{ justifySelf: 'start' }}>
-            Open Juventus
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+      <section className="section" aria-labelledby="madrid-archive">
+        <div className="container">
+          <div className="archive-head">
+            <div>
+              <span className="eyebrow">Official archive</span>
+              <h2 id="madrid-archive" className="display-md">
+                Madrid, at the source.
+              </h2>
+            </div>
+            <p>
+              Club and league channels carry the footage. These open their official archives in a new
+              tab.
+            </p>
+          </div>
+          <div className="archive-links">
+            {getArchiveLinksForChapter('real-madrid').map((link) => (
+              <ArchiveLinkCard key={link.id} link={link} />
+            ))}
+          </div>
         </div>
       </section>
+
+      <ChapterNav current="real-madrid" />
     </main>
   )
 }

@@ -1,260 +1,296 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import type { CSSProperties } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Repeat, Trophy } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
-import type { MediaAssetId } from '../data/media'
+import { ArchiveLinkCard } from '../components/media/ArchiveVideo'
 import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
 import { chapterMap } from '../data/chapters'
+import { getArchiveLinksForChapter } from '../data/videos'
 import { useSeo } from '../hooks/useSeo'
 
-type EraId = 'first' | 'second'
+type Act = 'first' | 'second'
 
-interface Era {
-  id: EraId
-  label: string
-  years: string
-  imageAsset: MediaAssetId
-  imageAlt: string
-  summary: string
-  milestones: Array<{ date: string; title: string; detail: string }>
-  stats: Array<{ value: string; label: string; detail: string }>
-}
-
-const eras: Record<EraId, Era> = {
+const acts = {
   first: {
-    id: 'first',
-    label: 'First era',
-    years: '2003—2009',
-    imageAsset: 'united-first',
-    imageAlt: 'Cristiano Ronaldo in a Manchester United shirt during the 2008 season.',
-    summary:
-      'Six seasons of transformation: a skinny Portuguese winger becomes the best player in the world, wins three Premier League titles and delivers United’s third European Cup.',
-    milestones: [
-      {
-        date: '16 Aug 2003',
-        title: 'Debut against Bolton',
-        detail: 'Ronaldo arrives as an 18-year-old and immediately changes the tempo from the wing.',
-      },
-      {
-        date: 'May 2004',
-        title: 'FA Cup winner',
-        detail: 'His first major senior honour with United.',
-      },
-      {
-        date: 'May 2007',
-        title: 'First Premier League title',
-        detail: 'United return to the top of English football with Ronaldo central to the attack.',
-      },
-      {
-        date: '21 May 2008',
-        title: 'Champions League in Moscow',
-        detail: 'He scores in the final; United beat Chelsea on penalties.',
-      },
-      {
-        date: '2 Dec 2008',
-        title: 'Ballon d’Or',
-        detail: 'A 42-goal season earns his first Ballon d’Or.',
-      },
+    tab: 'First era',
+    years: '2003 — 2009',
+    title: 'The Rise',
+    statement: 'A teenager becomes the standard.',
+    image: 'united-first' as const,
+    alt: 'Cristiano Ronaldo playing for Manchester United in November 2008.',
+    caption: 'Old Trafford, November 2008 — the Ballon d’Or season.',
+    appearances: '292',
+    goals: '118',
+    trophies: '9',
+    narrative: [
+      'He arrived in 2003 as a wiry winger with a step-over and no certainty about the end product. Six years later he left as the Ballon d’Or winner, a Champions League winner and the most complete attacking force in English football.',
+      'The transformation was technical and physical, but also structural: from touchline winger to a forward who attacked the box, scored from everywhere and made the team’s biggest nights revolve around him.',
     ],
-    stats: [
-      { value: '292', label: 'First-era appearances', detail: 'All senior competitions.' },
-      { value: '118', label: 'First-era goals', detail: 'All senior competitions.' },
-      { value: '196', label: 'Premier League appearances', detail: '84 Premier League goals.' },
-      { value: '9', label: 'Major team trophies', detail: 'Combined across both United spells.' },
+    milestones: [
+      ['16 Aug 2003', 'Debut against Bolton Wanderers at Old Trafford'],
+      ['2004', 'First senior trophy — FA Cup'],
+      ['2006 — 2009', 'Three consecutive Premier League titles'],
+      ['2008', 'UEFA Champions League winner in Moscow'],
+      ['2008', 'Ballon d’Or and FIFA World Player of the Year'],
+      ['2009', 'Departs for Real Madrid'],
+    ],
+    trophiesList: [
+      'Premier League ×3',
+      'UEFA Champions League ×1',
+      'FA Cup ×1',
+      'EFL Cup ×2',
+      'FA Community Shield ×1',
+      'FIFA Club World Cup ×1',
     ],
   },
   second: {
-    id: 'second',
-    label: 'Second era',
-    years: '2021—2022',
-    imageAsset: 'united-second',
-    imageAlt: 'Cristiano Ronaldo returning for Manchester United against Newcastle in September 2021.',
-    summary:
-      'A historic return home: record-breakers, decisive European nights and 27 goals in one season before the second spell concludes.',
-    milestones: [
-      {
-        date: '27 Aug 2021',
-        title: 'Return confirmed',
-        detail: 'United complete the transfer from Juventus, bringing Ronaldo back to Old Trafford.',
-      },
-      {
-        date: '11 Sep 2021',
-        title: 'Scored on home return',
-        detail: 'A debut-goal return against Newcastle marks the second era immediately.',
-      },
-      {
-        date: '2021—22',
-        title: '24 goals in 38 matches',
-        detail: 'A 38-appearance season across all senior competitions, including decisive Champions League goals.',
-      },
-      {
-        date: '2022—23',
-        title: 'Final United chapter',
-        detail: 'Three goals in 16 matches conclude his second spell.',
-      },
+    tab: 'Second era',
+    years: '2021 — 2022',
+    title: 'The Return',
+    statement: 'The homecoming, and the closing page.',
+    image: 'united-second' as const,
+    alt: 'Old Trafford before a Manchester United match in September 2021.',
+    caption: 'Old Trafford, September 2021 — the return.',
+    appearances: '54',
+    goals: '27',
+    trophies: '0',
+    narrative: [
+      'The return was announced in August 2021 and completed a circuit that had begun eighteen years earlier. His second debut, against Newcastle United in September 2021, produced two goals and a stadium operating on memory and hope.',
+      'The spell did not deliver team trophies. It did deliver Champions League goals, a 2021—22 season of 24 goals across all competitions, and a final, short 2022—23 segment before the contract ended in November 2022.',
     ],
-    stats: [
-      { value: '54', label: 'Second-era appearances', detail: 'All senior competitions.' },
-      { value: '27', label: 'Second-era goals', detail: 'All senior competitions.' },
-      { value: '40', label: 'Premier League appearances', detail: '19 Premier League goals.' },
-      { value: '346', label: 'Combined appearances', detail: 'Both United eras.' },
+    milestones: [
+      ['27 Aug 2021', 'Return to Manchester United confirmed'],
+      ['11 Sep 2021', 'Two goals on the second debut against Newcastle'],
+      ['2021 — 22', '24 goals in all competitions'],
+      ['2021 — 22', 'Six Champions League group-stage goals'],
+      ['Nov 2022', 'Contract ended; departure from Old Trafford'],
+    ],
+    trophiesList: [
+      'No team trophies in the second spell',
+      '27 goals in 54 appearances',
+      'A 2021—22 season of 24 goals',
     ],
   },
-}
-
-const trophies = [
-  { name: 'Premier League', years: ['2006—07', '2007—08', '2008—09'] },
-  { name: 'UEFA Champions League', years: ['2007—08'] },
-  { name: 'FA Cup', years: ['2003—04'] },
-  { name: 'Football League Cup', years: ['2005—06', '2008—09'] },
-  { name: 'FA Community Shield', years: ['2007'] },
-  { name: 'FIFA Club World Cup', years: ['2008'] },
-]
+} as const
 
 export default function UnitedPage() {
-  const [era, setEra] = useState<EraId>('first')
-  const activeEra = eras[era]
+  const chapter = chapterMap['manchester-united']
+  const [act, setAct] = useState<Act>('first')
+  const content = acts[act]
 
   useSeo({
-    title: 'Manchester United · CR7 — The Legacy',
+    title: 'Manchester United · CR7 — The Standard',
     description:
-      'Both Cristiano Ronaldo Manchester United eras: 346 appearances, 145 goals, three Premier League titles, the 2008 Champions League and his Ballon d’Or.',
+      'Two distinct Manchester United eras: the rise from 2003 to 2009 and the return from 2021 to 2022. 346 appearances, 145 goals, nine team trophies.',
     canonicalPath: '/manchester-united',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <ChapterHero chapter={chapterMap['manchester-united']} />
+    <main id="main-content" className="page page--united">
+      <ChapterHero chapter={chapter} />
 
-      <section className="section" aria-labelledby="eras">
+      <section className="section united-acts">
         <div className="container">
-          <SectionHeading
-            eyebrow="Two distinct chapters"
-            title="Old Trafford, twice"
-            description="The first era built a global icon. The second brought the number seven home. They are presented separately, never merged into a single myth."
-            id="eras"
-          />
+          <div className="united-acts__intro">
+            <span className="eyebrow">Two spells · one club</span>
+            <h2 className="display-lg">
+              Old Trafford,
+              <br />
+              <span className="text-serif">in two movements.</span>
+            </h2>
+            <p>
+              These are not one era. The first spell built a superstar; the second brought him home.
+              They are separated here in structure, colour and record — never merged into a single
+              undifferentiated block.
+            </p>
+          </div>
 
-          <div className="season-tabs" role="tablist" aria-label="Select Manchester United era">
-            {Object.values(eras).map((item) => (
+          <div className="act-tabs" role="tablist" aria-label="Manchester United eras">
+            {(Object.keys(acts) as Act[]).map((key) => (
               <button
-                key={item.id}
+                key={key}
                 type="button"
                 role="tab"
-                aria-selected={era === item.id}
-                aria-controls={`era-panel-${item.id}`}
-                onClick={() => setEra(item.id)}
-                style={{ '--accent': chapterMap['manchester-united'].accent } as CSSProperties}
+                id={`act-tab-${key}`}
+                aria-selected={act === key}
+                aria-controls={`act-panel-${key}`}
+                tabIndex={act === key ? 0 : -1}
+                className={`act-tabs__tab act-tabs__tab--${key} ${act === key ? 'is-active' : ''}`}
+                onClick={() => setAct(key)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault()
+                    setAct(key === 'first' ? 'second' : 'first')
+                  }
+                }}
               >
-                {item.label} · {item.years}
+                <span className="act-tabs__label">
+                  {acts[key].tab} <span>{acts[key].years}</span>
+                </span>
+                <span className="act-tabs__title">{acts[key].title}</span>
               </button>
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeEra.id}
-              id={`era-panel-${activeEra.id}`}
-              role="tabpanel"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="season-panel"
-            >
-              <div className="split split--image-right">
+          <div
+            role="tabpanel"
+            id={`act-panel-${act}`}
+            aria-labelledby={`act-tab-${act}`}
+            className={`act-panel act-panel--${act}`}
+            tabIndex={0}
+          >
+            <Reveal key={act}>
+              <div className="act-panel__head">
+                <span className="eyebrow">
+                  {content.tab} · {content.years}
+                </span>
+                <h3 className="display-md">{content.statement}</h3>
+              </div>
+
+              <div className="act-panel__grid">
+                <div className="act-panel__media">
+                  <EditorialImage
+                    assetId={content.image}
+                    alt={content.alt}
+                    caption={content.caption}
+                    ratio="4 / 3"
+                    sizes="(max-width: 980px) 100vw, 52vw"
+                  />
+                </div>
+
+                <div className="act-panel__copy">
+                  {content.narrative.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+
+                  <dl className="act-panel__figures">
+                    <div>
+                      <dd>{content.appearances}</dd>
+                      <dt>Appearances</dt>
+                    </div>
+                    <div>
+                      <dd>{content.goals}</dd>
+                      <dt>Goals</dt>
+                    </div>
+                    <div>
+                      <dd>{content.trophies}</dd>
+                      <dt>Team trophies</dt>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="act-panel__lower">
                 <div>
-                  <span className="eyebrow">{activeEra.label}</span>
-                  <h3 style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.4rem)', marginTop: '0.8rem' }}>
-                    {activeEra.years}
-                  </h3>
-                  <p className="lede" style={{ marginTop: '1rem' }}>
-                    {activeEra.summary}
-                  </p>
-                  <div className="stat-row">
-                    {activeEra.stats.map((stat) => (
-                      <div key={stat.label} className="stat-pill">
-                        <strong>{stat.value}</strong> {stat.label}
-                      </div>
+                  <h4>Milestones</h4>
+                  <ol className="act-milestones">
+                    {content.milestones.map(([date, label]) => (
+                      <li key={`${date}-${label}`}>
+                        <span>{date}</span>
+                        <span>{label}</span>
+                      </li>
                     ))}
-                  </div>
-                  <ul className="milestone-list" style={{ marginTop: '1.5rem' }}>
-                    {activeEra.milestones.map((milestone) => (
-                      <li key={milestone.title}>
-                        <time>{milestone.date}</time>
-                        <div>
-                          <strong>{milestone.title}</strong>
-                          <p>{milestone.detail}</p>
-                        </div>
+                  </ol>
+                </div>
+                <div>
+                  <h4>The record</h4>
+                  <ul className="act-trophies">
+                    {content.trophiesList.map((item) => (
+                      <li key={item}>
+                        <Check size={14} aria-hidden="true" /> {item}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <EditorialImage
-                  assetId={activeEra.imageAsset}
-                  alt={activeEra.imageAlt}
-                  ratio="4 / 3"
-                  objectPosition="50% 20%"
-                />
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="united-trophies">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Old Trafford honours"
-            title="Trophies across both eras"
-            description="Nine major team trophies were won with Manchester United. The first era supplied all of them."
-            id="united-trophies"
-          />
-          <div className="grid-3">
-            {trophies.map((trophy, index) => (
-              <Reveal key={trophy.name} delay={index * 0.04}>
-                <article className="trophy-card" style={{ height: '100%' }}>
-                  <div className="trophy-card__top">
-                    <span>{trophy.years.length > 1 ? `${trophy.years.length} titles` : '1 title'}</span>
-                    <span className="card__icon" style={{ width: 38, height: 38, marginBottom: 0 }}>
-                      <Trophy size={18} aria-hidden="true" />
-                    </span>
-                  </div>
-                  <h3>{trophy.name}</h3>
-                  <div className="trophy-card__years">
-                    {trophy.years.map((year) => (
-                      <span key={year}>{year}</span>
-                    ))}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="next-madrid">
-        <div className="container card" style={{ display: 'grid', gap: '1.2rem' }}>
-          <span className="eyebrow">
-            <Repeat size={15} aria-hidden="true" /> Next chapter
-          </span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }} id="next-madrid">
-            Real Madrid: the 450-goal galaxy
-          </h2>
-          <p className="lede">
-            In 2009, a world-record transfer moves the story from Manchester to Madrid and begins its most
-            relentless scoring cycle.
-          </p>
-          <Link to="/real-madrid" className="btn btn--gold" style={{ justifySelf: 'start' }}>
-            Open Real Madrid
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+      <section className="section united-ledger">
+        <div className="container united-ledger__grid">
+          <div>
+            <span className="eyebrow">The combined ledger</span>
+            <h2 className="display-md">346 appearances. 145 goals. Two acts.</h2>
+            <p>
+              The combined totals are useful only after the spells have been separated. The first era
+              produced 292 appearances and 118 goals; the second produced 54 and 27.
+            </p>
+          </div>
+          <table className="ledger-table">
+            <caption>Manchester United senior record by spell</caption>
+            <thead>
+              <tr>
+                <th scope="col">Spell</th>
+                <th scope="col">Apps</th>
+                <th scope="col">Goals</th>
+                <th scope="col">Trophies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2003—2009</th>
+                <td>292</td>
+                <td>118</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <th scope="row">2021—2022</th>
+                <td>54</td>
+                <td>27</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Combined</th>
+                <td>346</td>
+                <td>145</td>
+                <td>9</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
+
+      <section className="section" aria-labelledby="united-archive">
+        <div className="container">
+          <div className="archive-head">
+            <div>
+              <span className="eyebrow">Official archive</span>
+              <h2 id="united-archive" className="display-md">
+                The league’s own footage.
+              </h2>
+            </div>
+            <p>
+              Premier League archive searches open on the competition’s verified channel. No
+              third-party re-upload is linked.
+            </p>
+          </div>
+          <div className="archive-links">
+            {getArchiveLinksForChapter('manchester-united').map((link) => (
+              <ArchiveLinkCard key={link.id} link={link} />
+            ))}
+            <a
+              className="archive-link"
+              href="https://www.manutd.com/"
+              target="_blank"
+              rel="noreferrer noopener external"
+            >
+              <span className="archive-link__channel">Manchester United</span>
+              <span className="archive-link__title">The club’s official record</span>
+              <span className="archive-link__description">
+                Club-verified history, squads and honours at manutd.com.
+              </span>
+              <span className="archive-link__cta">
+                Official club site <ArrowUpRight size={14} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <ChapterNav current="manchester-united" />
     </main>
   )
 }

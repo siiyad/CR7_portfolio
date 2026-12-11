@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cr7-the-legacy.vercel.app/sitemap.xml
+Sitemap: https://siiyad-cristiano-ronaldo.vercel.app/sitemap.xml

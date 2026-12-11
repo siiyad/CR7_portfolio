@@ -1,260 +1,409 @@
 import { lazy, Suspense, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Flame, Medal, Sparkles, Star, Trophy } from 'lucide-react'
-import { chapters } from '../data/chapters'
-import { EditorialImage } from '../components/media/EditorialImage'
-import { Reveal } from '../components/ui/Reveal'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowDown, ArrowRight, ArrowUpRight, Film, Play } from 'lucide-react'
+import { MaskedLine, Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { StatCounter } from '../components/ui/StatCounter'
-import { SocialGrid } from '../components/social/SocialGrid'
-import { CareerTimeline } from '../components/timeline/CareerTimeline'
-import { DATA_SNAPSHOT_DATE } from '../data/stats'
+import { EditorialImage } from '../components/media/EditorialImage'
+import { VideoPlayer } from '../components/media/VideoPlayer'
+import { FreshnessStamp } from '../components/ui/FreshnessStamp'
+import { chronologicalChapters as chronology } from '../data/chapters'
+import { prologue, prologueBeats } from '../data/prologue'
+import { careerStats } from '../data/stats'
+import { atmosphereFilm } from '../data/videos'
+import { timelineEvents } from '../data/timeline'
+import { getMediaAsset } from '../data/media'
+import { useSeo } from '../hooks/useSeo'
+import { siteConfig } from '../config/site'
 
 const LegacyScene = lazy(() =>
   import('../components/three/LegacyScene').then((module) => ({ default: module.LegacyScene })),
 )
 
-const heroNumbers = [
-  { value: '988', label: 'Senior goals' },
-  { value: '36', label: 'Team trophies' },
-  { value: '5', label: 'Ballons d’Or' },
-  { value: '234', label: 'Portugal caps' },
-]
-
-const pillars = [
-  {
-    icon: Flame,
-    title: 'Mentality',
-    body: 'A decade-long habit of decisive goals, competitive anger and public standards that never dipped.',
-  },
-  {
-    icon: Clock,
-    title: 'Evolution',
-    body: 'Winger to striker to leader. Every chapter changed his body, role and technical priorities.',
-  },
-  {
-    icon: Star,
-    title: 'Longevity',
-    body: 'Six World Cups and a 988-goal senior total: elite performance sustained across 24 seasons.',
-  },
-]
-
-const documents = [
-  {
-    icon: Trophy,
-    title: 'Trophy room',
-    description: '36 official team honours, organized by club, country, competition and year.',
-    route: '/trophy-room',
-  },
-  {
-    icon: Medal,
-    title: 'Career numbers',
-    description: 'A dated, sourced statistics dashboard with clear methodology and no false totals.',
-    route: '/statistics',
-  },
-  {
-    icon: Sparkles,
-    title: 'Interactive timeline',
-    description: 'From a senior debut against Inter Milan to the 2026 Portugal retirement.',
-    route: '/timeline',
-  },
+const keyFigures = [
+  { id: 'total-goals', label: 'Senior goals' },
+  { id: 'total-appearances', label: 'Appearances' },
+  { id: 'team-trophies', label: 'Team trophies' },
+  { id: 'ballon-dor', label: 'Ballons d’Or' },
 ]
 
 export default function HomePage() {
+  const reduced = useReducedMotion()
+
+  useSeo({
+    title: `${siteConfig.name} — Cristiano Ronaldo`,
+    description:
+      'The complete Cristiano Ronaldo documentary: Madeira, Sporting, Manchester United’s two eras, Real Madrid, Juventus, Al Nassr and Portugal.',
+    canonicalPath: '/',
+  })
+
   return (
-    <main className="page-shell" id="main-content">
+    <main id="main-content">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">Cristiano Ronaldo · Portugal · 2003—2026</span>
-            <h1 className="display-title" id="hero-title">
-              The standard <span className="text-outline">is set.</span>
-            </h1>
-            <p className="lede">
-              One career. One number. An unforgettable legacy. This is the interactive record of a football
-              life built on discipline, evolution and an obsession with the decisive moment.
-            </p>
-            <div className="hero-actions">
-              <Link to="/portugal" className="btn btn--gold">
-                Enter the legacy
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <Link to="/trophy-room" className="btn btn--ghost">
-                Trophy room
-              </Link>
+        <div className="hero__backdrop" aria-hidden="true">
+          {reduced ? (
+            <img src={atmosphereFilm.poster} alt="" width={1280} height={720} />
+          ) : (
+            <video
+              className="hero__video"
+              poster={atmosphereFilm.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              tabIndex={-1}
+            >
+              <source src={atmosphereFilm.webm} type="video/webm" />
+              <source src={atmosphereFilm.mp4} type="video/mp4" />
+            </video>
+          )}
+        </div>
+        <div className="hero__scrim" aria-hidden="true" />
+        <div className="hero__grain" aria-hidden="true" />
+
+        <div className="container hero__inner">
+          <motion.span
+            className="hero__eyebrow"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            A football documentary in six chapters
+          </motion.span>
+
+          <h1 id="hero-title" className="hero__title">
+            <MaskedLine delay={0.25}>The standard</MaskedLine>
+            <MaskedLine delay={0.38} className="hero__title-accent">
+              is set.
+            </MaskedLine>
+          </h1>
+
+          <motion.p
+            className="hero__lede"
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          >
+            From Madeira to the world. A journey built on ambition, evolution, and an unrelenting
+            pursuit of excellence.
+          </motion.p>
+
+          <motion.div
+            className="hero__actions"
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.86 }}
+          >
+            <Link to="/timeline" className="button button--solid">
+              Begin the documentary <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to="/trophy-room" className="button button--ghost">
+              Explore the archive <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </motion.div>
+        </div>
+
+        <div className="container hero__foot">
+          <span>Funchal, Madeira — 32.6669° N, 16.9241° W</span>
+          <a className="hero__scroll" href="#prologue">
+            <span>Scroll to the prologue</span>
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
+          <span className="hero__foot-right">1985 — present</span>
+        </div>
+
+        <p className="hero__credit">
+          Atmosphere film derived from licensed photography ·{' '}
+          <Link to="/sources">provenance</Link>
+        </p>
+      </section>
+
+      <section className="prologue section" id="prologue" aria-labelledby="prologue-title">
+        <div className="container">
+          <div className="prologue__opening">
+            <div>
+              <span className="eyebrow">{prologue.eyebrow}</span>
+              <h2 id="prologue-title" className="display-xl">
+                An island.
+                <br />
+                A ball.
+                <br />
+                <span className="text-serif">A way out.</span>
+              </h2>
+            </div>
+            <div className="prologue__lede">
+              <p>{prologue.lede}</p>
+              <div className="prologue__coordinates">
+                <span>Atlantic crossing</span>
+                <span>32° 40′ N · 16° 55′ W</span>
+              </div>
             </div>
           </div>
 
-          <Suspense
-            fallback={
-              <div className="hero-visual three-fallback">
-                <span>Preparing the CR7 mark</span>
-              </div>
+          <div className="prologue__body">
+            <div className="prologue__plate">
+              <EditorialImage
+                assetId="portugal-action"
+                alt="Cristiano Ronaldo in a Portugal shirt, the Atlantic chapter of his career."
+                caption="The island is never far from the shirt."
+                ratio="3 / 4"
+                frame="portrait"
+                sizes="(max-width: 900px) 100vw, 34vw"
+              />
+              <p className="prologue__plate-note">
+                Madeira to Lisbon is roughly 1,000 kilometres by sea. At twelve, he made the move
+                that turned an island childhood into a mainland career.
+              </p>
+            </div>
+
+            <ol className="prologue__beats">
+              {prologueBeats.map((beat, index) => (
+                <li className="prologue__beat" key={beat.id}>
+                  <Reveal delay={index * 0.04}>
+                    <span className="prologue__year">{beat.year}</span>
+                    <div>
+                      <span className="prologue__place">{beat.place}</span>
+                      <h3>{beat.title}</h3>
+                      <p>{beat.body}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p className="prologue__closing">{prologue.closing}</p>
+        </div>
+      </section>
+
+      <section className="chapter-index section" aria-labelledby="chapters-title">
+        <div className="container">
+          <SectionHeading
+            index="01 — 06"
+            eyebrow="The career"
+            title={
+              <span id="chapters-title">
+                Six chapters.
+                <br />
+                <span className="text-serif">One standard.</span>
+              </span>
             }
-          >
-            <LegacyScene />
-          </Suspense>
-        </div>
+            body="Each chapter has its own light, its own city, its own version of the same demand: improve or be overtaken."
+          />
 
-        <div className="container">
-          <dl className="hero-numbers">
-            {heroNumbers.map((number) => (
-              <div key={number.label}>
-                <dt className="sr-only">{number.label}</dt>
-                <dd>
-                  <strong>{number.value}</strong>
-                  <span>{number.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <ol className="chapter-list">
+            {chronology.map((chapter, index) => {
+              const asset = getMediaAsset(chapter.imageAsset)
+              return (
+                <li key={chapter.id}>
+                  <Link
+                    to={chapter.route}
+                    className="chapter-row"
+                    style={{ '--row-accent': chapter.palette.accent } as CSSProperties}
+                  >
+                    <span className="chapter-row__number">{chapter.chapterNumber}</span>
+                    <span className="chapter-row__name">
+                      <span className="chapter-row__index">
+                        {String(index + 1).padStart(2, '0')} / 06
+                      </span>
+                      <span className="chapter-row__title">{chapter.fullName}</span>
+                      <span className="chapter-row__line">{chapter.cardLine}</span>
+                    </span>
+                    <span className="chapter-row__years">{chapter.years}</span>
+                    <span className="chapter-row__thumb" aria-hidden="true">
+                      <img
+                        src={asset.variants['640'].src}
+                        alt=""
+                        width={asset.variants['640'].width}
+                        height={asset.variants['640'].height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span className="chapter-row__arrow" aria-hidden="true">
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
+
+          <div className="chapter-index__footer">
+            <p>
+              Portugal closes the film — a 23-year international chapter that ended on 5 November
+              2026, while the club career continues in Riyadh.
+            </p>
+            <Link className="text-link" to="/portugal">
+              Read the Portugal epilogue <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="introduction">
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">An authentic record</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.8vw, 3.4rem)', marginTop: '0.8rem' }} id="introduction">
-              No invented moments. No borrowed identity.
+      <section className="emblem section" aria-labelledby="emblem-title">
+        <div className="container emblem__grid">
+          <div className="emblem__copy">
+            <span className="eyebrow">The signature</span>
+            <h2 id="emblem-title" className="display-lg">
+              One number.
+              <br />
+              <span className="text-serif">A whole standard.</span>
             </h2>
-            <p className="lede" style={{ marginTop: '1.4rem' }}>
-              CR7 — The Legacy is built as a digital football museum. The chapters are separate, the
-              statistics are dated and sourced, and every photograph is authentic, attributed and licensed.
+            <p>
+              The mark is not the story. The record is. A sculptural CR7 emblem sits beneath the
+              archive as a quiet signature — not a hero, not a badge, not a substitute for the
+              photographs.
             </p>
-            <p className="source-note" style={{ marginTop: '1.7rem' }}>
-              Current snapshot verified <strong>{DATA_SNAPSHOT_DATE}</strong>. Ronaldo’s senior Portugal
-              chapter ended in November 2026 with 234 caps and 146 goals; Al Nassr remains his club chapter.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <EditorialImage
-              assetId="real-madrid"
-              alt="Cristiano Ronaldo playing for Real Madrid in official club competition."
-              priority
-              ratio="4 / 3"
-              objectPosition="50% 18%"
-            />
-          </Reveal>
-        </div>
-      </section>
 
-      <section className="section" aria-labelledby="career-chapters">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Six chapters"
-            title="The career map"
-            description="Sporting, Manchester United, Real Madrid, Juventus, Al Nassr and Portugal. Each page has its own design language and historical record."
-          />
-          <div className="chapter-rail">
-            {chapters.map((chapter, index) => (
-              <Reveal key={chapter.id} delay={index * 0.04}>
-                <Link to={chapter.route} className="chapter-card" style={{ '--accent': chapter.accent } as CSSProperties}>
-                  <img
-                    src={`/media/${chapter.imageAsset}-640.webp`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="chapter-card__content">
-                    <span className="chapter-card__accent" aria-hidden="true" />
-                    <span>{chapter.chapterNumber}</span>
-                    <h3>{chapter.shortLabel}</h3>
-                    <span>{chapter.cardLine}</span>
+            <dl className="emblem__figures">
+              {keyFigures.map((figure) => {
+                const stat = careerStats.find((item) => item.id === figure.id)
+                return (
+                  <div key={figure.id}>
+                    <dd>{stat?.value.toLocaleString('en-GB')}</dd>
+                    <dt>{figure.label}</dt>
                   </div>
-                </Link>
-              </Reveal>
-            ))}
+                )
+              })}
+            </dl>
+
+            <Link className="button button--ghost" to="/statistics">
+              Open the record <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <FreshnessStamp className="freshness--emblem" />
+          </div>
+
+          <div className="emblem__stage">
+            <Suspense
+              fallback={
+                <div className="legacy-fallback" aria-hidden="true">
+                  <span>7</span>
+                </div>
+              }
+            >
+              <LegacyScene />
+            </Suspense>
+            <span className="emblem__caption">
+              Interactive emblem · WebGL · pauses off-screen · static fallback
+            </span>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="pillars">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Anatomy of greatness"
-            title="What the number seven represents"
-            description="Three recurring traits connect a Madeira academy player to the largest scoring record in senior football."
-          />
-          <div className="grid-3">
-            {pillars.map((pillar, index) => (
-              <Reveal key={pillar.title} delay={index * 0.07}>
-                <article className="card">
-                  <span className="card__icon">
-                    <pillar.icon size={20} aria-hidden="true" />
-                  </span>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.body}</p>
-                </article>
-              </Reveal>
-            ))}
+      <section className="film-section section" aria-labelledby="film-title">
+        <div className="container film-section__grid">
+          <div className="film-section__copy">
+            <span className="eyebrow">
+              <Film size={14} aria-hidden="true" /> The motion archive
+            </span>
+            <h2 id="film-title" className="display-md">
+              A career needs
+              <br />
+              <span className="text-serif">moving light.</span>
+            </h2>
+            <p>
+              Mode A is a native, fully controlled film player for licensed footage. Mode B is a
+              verified cinema stage for official channel films — never a fake player over an embed.
+            </p>
+            <ul className="film-section__rules">
+              <li>
+                <Play size={13} aria-hidden="true" /> Native HTML5 controls, keyboard shortcuts and
+                pause-on-scroll
+              </li>
+              <li>
+                <ArrowUpRight size={13} aria-hidden="true" /> Official embeds carry their own
+                native controls
+              </li>
+              <li>
+                <ArrowUpRight size={13} aria-hidden="true" /> Verification dates are printed beside
+                every film
+              </li>
+            </ul>
+          </div>
+
+          <div className="film-section__player">
+            <VideoPlayer
+              mp4={atmosphereFilm.mp4}
+              webm={atmosphereFilm.webm}
+              poster={atmosphereFilm.poster}
+              title={`${atmosphereFilm.title} — atmosphere film`}
+              caption={`${atmosphereFilm.caption} Space to play · M to mute · F for fullscreen.`}
+            />
+            <p className="film-section__provenance">
+              Derived from {atmosphereFilm.provenance.derivedFrom} by{' '}
+              {atmosphereFilm.provenance.artist} · {atmosphereFilm.provenance.license} ·{' '}
+              <a
+                href={atmosphereFilm.provenance.sourcePage}
+                target="_blank"
+                rel="noreferrer noopener external"
+              >
+                source
+              </a>
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="archive">
+      <section className="archive-teaser section" aria-labelledby="archive-title">
         <div className="container">
           <SectionHeading
-            eyebrow="Go deeper"
-            title="Explore the archive"
-            description="The numbers and honours are not decorative: they are structured, filterable and explained."
+            eyebrow="The archive"
+            index="The record"
+            title={
+              <span id="archive-title">
+                Everything the film
+                <br />
+                <span className="text-serif">cannot hold.</span>
+              </span>
+            }
           />
-          <div className="grid-3">
-            {documents.map((document, index) => (
-              <Reveal key={document.route} delay={index * 0.07}>
-                <Link to={document.route} className="card" style={{ display: 'block' }}>
-                  <span className="card__icon">
-                    <document.icon size={20} aria-hidden="true" />
-                  </span>
-                  <h3>{document.title}</h3>
-                  <p>{document.description}</p>
-                  <span className="link-arrow" style={{ marginTop: '1.2rem' }}>
-                    Open
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+          <div className="archive-teaser__grid">
+            <Link to="/trophy-room" className="archive-tile">
+              <span className="archive-tile__number">36</span>
+              <h3>Trophy Room</h3>
+              <p>Every team honour, separated by club, competition and season.</p>
+              <span className="archive-tile__cta">
+                Enter the room <ArrowUpRight size={15} aria-hidden="true" />
+              </span>
+            </Link>
+            <Link to="/statistics" className="archive-tile">
+              <span className="archive-tile__number">988</span>
+              <h3>Statistics</h3>
+              <p>A single-source record with definitions, exclusions and methodology.</p>
+              <span className="archive-tile__cta">
+                Read the numbers <ArrowUpRight size={15} aria-hidden="true" />
+              </span>
+            </Link>
+            <Link to="/timeline" className="archive-tile">
+              <span className="archive-tile__number">{timelineEvents.length}</span>
+              <h3>Timeline</h3>
+              <p>From a Funchal childhood to a farewell in Lisbon, year by year.</p>
+              <span className="archive-tile__cta">
+                Follow the chronology <ArrowUpRight size={15} aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section--tight section" aria-labelledby="timeline-preview">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Timeline preview"
-            title="Milestones without the endless scroll"
-            id="timeline-preview"
-          />
-          <CareerTimeline compact />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="key-numbers">
-        <div className="container">
-          <SectionHeading
-            eyebrow="First impression by facts"
-            title="The scale, in numbers"
-            id="key-numbers"
-          />
-          <div className="stat-grid">
-            <StatCounter value={988} label="Senior competitive goals" detail="842 club + 146 Portugal." accent />
-            <StatCounter value={1350} label="Senior appearances" detail="1,116 club + 234 international." />
-            <StatCounter value={140} label="Champions League goals" detail="Record across three clubs." accent />
-            <StatCounter value={36} label="Official team trophies" detail="Clubs plus Portugal." />
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="social-preview">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Official channels"
-            title="Real accounts only"
-            description="No follower snapshots and no fan pages. Links use safe external attributes and lead to verified public destinations."
-            id="social-preview"
-          />
-          <SocialGrid />
+      <section className="farewell" aria-labelledby="farewell-title">
+        <div className="container farewell__inner">
+          <span className="eyebrow">Portugal · 2003 — 2026</span>
+          <h2 id="farewell-title" className="display-xl">
+            Twenty-three years.
+            <br />
+            <span className="text-serif">234 caps. 146 goals.</span>
+          </h2>
+          <p>
+            On 5 November 2026 Cristiano Ronaldo retired from international football. He did not
+            retire from football. The distinction matters — and the Portugal chapter is built around
+            it.
+          </p>
+          <Link to="/portugal" className="button button--solid">
+            Read the farewell <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </main>

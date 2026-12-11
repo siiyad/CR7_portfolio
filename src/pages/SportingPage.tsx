@@ -1,178 +1,200 @@
-import { Link } from 'react-router-dom'
-import type { CSSProperties } from 'react'
-import { ArrowRight, GraduationCap, Landmark, Route } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
 import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
 import { chapterMap } from '../data/chapters'
+import { timelineEvents } from '../data/timeline'
 import { useSeo } from '../hooks/useSeo'
 
-const milestones = [
+const season = [
+  {
+    date: '14 August 2002',
+    title: 'Senior debut',
+    body: 'Aged 17, he comes off the bench against Inter Milan in a UEFA Champions League qualifying tie. The first senior appearance arrives before the first senior contract story.',
+  },
+  {
+    date: '7 October 2002',
+    title: 'Two goals on the home league debut',
+    body: 'A brace against Moreirense turns a home league debut into an announcement. The five senior goals of the season begin here.',
+  },
   {
     date: '2002',
-    title: 'First senior trophy',
-    detail: 'Sporting win the Supertaça Cândido de Oliveira as Ronaldo establishes himself in the senior squad.',
+    title: 'The Supertaça',
+    body: 'Sporting win the Supertaça Cândido de Oliveira. It is the only senior team trophy of his Sporting season — and the first of his career.',
   },
   {
-    date: '14 Aug 2002',
-    title: 'Senior debut against Inter Milan',
-    detail: 'Aged 17, he enters a UEFA Champions League qualifying match in Lisbon.',
+    date: '6 August 2003',
+    title: 'The friendly that changed the direction',
+    body: 'Manchester United open Lisbon’s new Estádio José Alvalade against Sporting. The teenager’s performance accelerates a transfer that was already being discussed.',
   },
   {
-    date: '7 Oct 2002',
-    title: 'Two goals on league home debut',
-    detail: 'The brace against Moreirense makes him impossible to ignore.',
-  },
-  {
-    date: '6 Aug 2003',
-    title: 'The friendly that changes history',
-    detail: 'Sporting beat Manchester United 3—1; Ferguson decides United must sign the teenager.',
-  },
-  {
-    date: '12 Aug 2003',
-    title: 'Transfer to Manchester United',
-    detail: 'Sporting lose a prodigy, and world football gains the CR7 story.',
+    date: '12 August 2003',
+    title: 'Sporting to Manchester United',
+    body: 'Six days after the friendly, United complete the signing. Sporting’s academy graduate leaves after one senior season, 31 appearances and five goals.',
   },
 ]
 
 export default function SportingPage() {
+  const chapter = chapterMap['sporting-cp']
+  const events = timelineEvents.filter((event) => event.chapter === 'sporting-cp')
+
   useSeo({
-    title: 'Sporting CP · CR7 — The Legacy',
+    title: 'Sporting CP · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s Sporting CP origin: 31 senior appearances, 5 goals, the 2002 Supertaça and the transfer to Manchester United.',
+      'The origin chapter: Cristiano Ronaldo’s Sporting CP season, the 2002 Supertaça, the 2003 friendly against Manchester United and the transfer to Old Trafford.',
     canonicalPath: '/sporting-cp',
   })
 
   return (
-    <main className="page-shell" id="main-content">
-      <ChapterHero chapter={chapterMap['sporting-cp']} />
+    <main id="main-content" className="page page--sporting">
+      <ChapterHero chapter={chapter} />
 
-      <section className="section" aria-labelledby="origin">
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">
-              <Route size={15} aria-hidden="true" /> Origin coordinates
-            </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.6vw, 3rem)', marginTop: '0.8rem' }} id="origin">
-              Madeira → Lisbon → the world
+      <section className="section sporting-monograph">
+        <div className="container sporting-monograph__grid">
+          <div className="sporting-monograph__rail" aria-hidden="true">
+            <span>Lisbon</span>
+            <span>2002 — 2003</span>
+            <span>Academy to first team</span>
+          </div>
+
+          <div className="sporting-monograph__copy">
+            <span className="eyebrow">The first senior season</span>
+            <h2 className="display-lg">
+              One season.
+              <br />
+              <span className="text-serif">A door left open.</span>
             </h2>
-            <p className="lede" style={{ marginTop: '1.3rem' }}>
-              Sporting’s academy gave Ronaldo the technical base and competitive pressure that shaped his
-              first professional identity. In one senior season he moved from academy promise to a Manchester
-              United transfer target.
+            <p className="drop-cap">
+              He arrived in Lisbon at twelve, a boy from Madeira in a mainland academy. By 2002 he
+              was in the first-team orbit. By 2003 he was gone — but not before a single season had
+              made the case.
             </p>
-            <ul className="milestone-list" style={{ marginTop: '1.7rem' }}>
-              {milestones.map((milestone) => (
-                <li key={milestone.title}>
-                  <time>{milestone.date}</time>
-                  <div>
-                    <strong>{milestone.title}</strong>
-                    <p>{milestone.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
+            <p>
+              The numbers are modest beside what followed: 31 senior appearances, five goals, one
+              Supertaça. The significance is not the size of the season. It is the speed of the
+              transition from academy prospect to a player Manchester United moved quickly to sign.
+            </p>
+            <p>
+              This chapter is deliberately intimate. There is no Madrid-scale mythology here, and no
+              attempt to invent it. Sporting is the room before the stage: the academy, the debut,
+              the brace, the friendly, the exit.
+            </p>
+
+            <dl className="sporting-monograph__facts">
+              <div>
+                <dt>Senior appearances</dt>
+                <dd>31</dd>
+              </div>
+              <div>
+                <dt>Senior goals</dt>
+                <dd>5</dd>
+              </div>
+              <div>
+                <dt>Team trophy</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Age at debut</dt>
+                <dd>17</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="sporting-monograph__media">
             <EditorialImage
               assetId="sporting-museum"
-              alt="A Cristiano Ronaldo display in the Sporting CP museum, recording his Lisbon origin."
-              ratio="4 / 3"
-              objectPosition="50% 38%"
+              alt="Cristiano Ronaldo’s Sporting heritage display in the club museum in Lisbon."
+              caption="The Sporting museum, Lisbon: the origin chapter preserved in glass."
+              ratio="3 / 4"
+              sizes="(max-width: 1024px) 100vw, 32vw"
             />
-          </Reveal>
+            <div className="sporting-monograph__stamp">
+              <span>Estádio José Alvalade</span>
+              <span>38° 45′ N · 9° 11′ W</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="academy">
+      <section className="section sporting-season">
         <div className="container">
-          <SectionHeading
-            eyebrow="The beginning"
-            title="A senior season compressed into proof"
-            description="The numbers were small; the trajectory was not. Sporting CP remains the foundation of every later record."
-            id="academy"
-          />
-          <div className="grid-3">
-            <Reveal>
-              <article className="card">
-                <span className="card__icon">
-                  <GraduationCap size={20} aria-hidden="true" />
-                </span>
-                <h3>Academy to first team</h3>
-                <p>
-                  After entering Sporting’s academy in 1997, Ronaldo progressed through the youth levels and
-                  reached the senior first team in 2002.
-                </p>
-              </article>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <article className="card">
-                <span className="card__icon">
-                  <Landmark size={20} aria-hidden="true" />
-                </span>
-                <h3>Historic club identity</h3>
-                <p>
-                  The green-and-white Lisbon environment demanded discipline and technical courage — traits
-                  visible throughout the next two decades.
-                </p>
-              </article>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <article className="card">
-                <span className="card__icon">
-                  <Route size={20} aria-hidden="true" />
-                </span>
-                <h3>Exit at the right time</h3>
-                <p>
-                  One senior season, five goals and one major domestic honour created the evidence United
-                  needed to act.
-                </p>
-              </article>
-            </Reveal>
-          </div>
+          <header className="sporting-season__head">
+            <span className="eyebrow">The season, in five moments</span>
+            <h2 className="display-md">
+              Small club chapter.
+              <br />
+              <span className="text-serif">Large consequence.</span>
+            </h2>
+          </header>
 
-          <div className="jersey-strip" style={{ marginTop: '2.2rem' }}>
-            <div
-              className="jersey"
-              style={{ '--swatch': '#0f6b41', '--swatch-ink': '#f6f3ec' } as CSSProperties}
-            >
-              2002—03 Home
-              <small>Sporting green & white</small>
-            </div>
-            <div
-              className="jersey"
-              style={{ '--swatch': '#f6f3ec', '--swatch-ink': '#0f6b41' } as CSSProperties}
-            >
-              2002—03 Away
-              <small>White identity</small>
-            </div>
-            <div
-              className="jersey"
-              style={{ '--swatch': '#0a0f0c', '--swatch-ink': '#f6f3ec' } as CSSProperties}
-            >
-              Youth path
-              <small>Sporting academy</small>
-            </div>
-          </div>
+          <ol className="sporting-season__list">
+            {season.map((moment, index) => (
+              <li key={moment.title}>
+                <Reveal delay={index * 0.04}>
+                  <span className="sporting-season__date">{moment.date}</span>
+                  <div>
+                    <h3>{moment.title}</h3>
+                    <p>{moment.body}</p>
+                  </div>
+                  <span className="sporting-season__index">{String(index + 1).padStart(2, '0')}</span>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="next-united">
-        <div className="container card" style={{ display: 'grid', gap: '1.2rem' }}>
-          <span className="eyebrow">Next chapter</span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }} id="next-united">
-            Manchester United: two eras, one transformation
-          </h2>
-          <p className="lede">
-            The Lisbon experiment becomes the Old Trafford project — from raw winger to Ballon d’Or winner.
+      <section className="sporting-quote">
+        <div className="container sporting-quote__inner">
+          <p className="sporting-quote__line">
+            The friendly against Manchester United was the hinge. Everything after it belongs to a
+            different career.
           </p>
-          <Link to="/manchester-united" className="btn btn--gold" style={{ justifySelf: 'start' }}>
-            Open Manchester United
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <div className="sporting-quote__meta">
+            <span>Editorial note</span>
+            <span>6 August 2003 · Lisbon</span>
+          </div>
         </div>
       </section>
+
+      <section className="section sporting-transfer">
+        <div className="container sporting-transfer__grid">
+          <div>
+            <span className="eyebrow">The departure</span>
+            <h2 className="display-md">Sold before the season could become a career.</h2>
+            <p>
+              Manchester United’s move was completed on 12 August 2003. Sporting lost a first-team
+              winger after one senior season; English football gained the player who would define its
+              next decade.
+            </p>
+            <a
+              className="button button--ghost"
+              href="https://www.sporting.pt/"
+              target="_blank"
+              rel="noreferrer noopener external"
+            >
+              Sporting CP official site <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <dl className="sporting-transfer__numbers">
+            <div>
+              <dd>2002</dd>
+              <dt>Senior debut year</dt>
+            </div>
+            <div>
+              <dd>2003</dd>
+              <dt>Transfer to Manchester United</dt>
+            </div>
+            <div>
+              <dd>{events.length}</dd>
+              <dt>Timeline entries in this chapter</dt>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <ChapterNav current="sporting-cp" />
     </main>
   )
 }

@@ -1,53 +1,55 @@
 import { Link } from 'react-router-dom'
 import { PenLine } from 'lucide-react'
-import { careerRoutes } from '../../data/chapters'
+import { chapters } from '../../data/chapters'
 import { DATA_SNAPSHOT_DATE } from '../../data/stats'
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <div className="container footer-mark">
+        <span className="footer-mark__word">CR7</span>
+        <span className="footer-mark__rule" aria-hidden="true" />
+        <span className="footer-mark__line">
+          The Standard<span>Madeira to the world.</span>
+        </span>
+      </div>
+
       <div className="container footer-grid">
-        <div>
-          <Link to="/" className="brand">
-            <span className="brand__mark">CR7</span>
-            <span className="brand__label">
-              The<br />
-              Legacy
-            </span>
-          </Link>
-          <p className="lede" style={{ marginTop: '1.2rem', maxWidth: '430px' }}>
-            A cinematic record of Cristiano Ronaldo’s complete football journey — Sporting, Manchester
-            United, Real Madrid, Juventus, Al Nassr and Portugal.
+        <div className="footer-intro">
+          <p className="footer-lede">
+            A cinematic football biography in six chapters — built on licensed photography and a
+            documented statistical record.
           </p>
+          <span className="footer-stamp">Data snapshot · {DATA_SNAPSHOT_DATE}</span>
         </div>
 
         <div>
-          <h2 className="footer-title">Career chapters</h2>
+          <h2 className="footer-title">Career</h2>
           <nav className="footer-links" aria-label="Career chapters">
-            {careerRoutes.map((chapter) => (
+            {chapters.map((chapter) => (
               <Link key={chapter.route} to={chapter.route}>
-                {chapter.label}
+                {chapter.fullName}
               </Link>
             ))}
           </nav>
         </div>
 
         <div>
-          <h2 className="footer-title">The archive</h2>
+          <h2 className="footer-title">Archive</h2>
           <nav className="footer-links" aria-label="Archive links">
-            <Link to="/trophy-room">Trophy room</Link>
-            <Link to="/statistics">Career numbers</Link>
-            <Link to="/timeline">Career timeline</Link>
-            <Link to="/social">Official channels</Link>
-            <Link to="/sources">Sources & credits</Link>
+            <Link to="/trophy-room">Trophy Room</Link>
+            <Link to="/statistics">Statistics</Link>
+            <Link to="/timeline">Timeline</Link>
+            <Link to="/social">Official Channels</Link>
+            <Link to="/sources">Sources & Credits</Link>
           </nav>
         </div>
       </div>
 
       <div className="container footer-bottom">
         <p>
-          Football statistics verified {DATA_SNAPSHOT_DATE}. Photography belongs to its named creators
-          and licenses.
+          Independent editorial project. Not affiliated with Cristiano Ronaldo, any club, FIFA, UEFA
+          or Al Nassr. Photography remains the property of its named creators.
         </p>
         <a
           className="signature"

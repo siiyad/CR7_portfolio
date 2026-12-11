@@ -1,108 +1,145 @@
-import { useMemo, useState } from 'react'
-import { Reveal } from '../ui/Reveal'
-import { timelineCategories, timelineEvents, type TimelineCategory } from '../../data/timeline'
+import { useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { Filter } from 'lucide-react'
+import { timelineEvents, type TimelineCategory } from '../../data/timeline'
+import { chapterMap, type ChapterId } from '../../data/chapters'
 
-export function CareerTimeline({ compact = false }: { compact?: boolean }) {
+const categories: { id: TimelineCategory | 'all'; label: string }[] = [
+  { id: 'all', label: 'Everything' },
+  { id: 'clubs', label: 'Clubs' },
+  { id: 'portugal', label: 'Portugal' },
+  { id: 'awards', label: 'Awards' },
+  { id: 'records', label: 'Records' },
+]
+
+const chapterOptions: { id: ChapterId | 'all'; label: string }[] = [
+  { id: 'all', label: 'All chapters' },
+  { id: 'sporting-cp', label: 'Sporting CP' },
+  { id: 'manchester-united', label: 'Manchester United' },
+  { id: 'real-madrid', label: 'Real Madrid' },
+  { id: 'juventus', label: 'Juventus' },
+  { id: 'al-nassr', label: 'Al Nassr' },
+  { id: 'portugal', label: 'Portugal' },
+]
+
+const eraLabel: Record<string, string> = {
+  'al-nassr': 'Active club era',
+  portugal: 'International era · completed 2026',
+}
+
+export function CareerTimeline() {
   const [category, setCategory] = useState<TimelineCategory | 'all'>('all')
-  const [activeYear, setActiveYear] = useState<number | null>(2026)
-  const [showAll, setShowAll] = useState(false)
+  const [chapter, setChapter] = useState<ChapterId | 'all'>('all')
+  const trackRef = useRef<HTMLOListElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start 65%', 'end 85%'],
+  })
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 })
 
-  const filtered = useMemo(
+  const visible = useMemo(
     () =>
-      timelineEvents
-        .filter((event) => category === 'all' || event.category === category)
-        .sort((a, b) => b.year - a.year || b.date.localeCompare(a.date)),
-    [category],
+      timelineEvents.filter(
+        (event) =>
+          (category === 'all' || event.category === category) &&
+          (chapter === 'all' || event.chapter === chapter),
+      ),
+    [category, chapter],
   )
 
-  const years = useMemo(() => {
-    const unique = [...new Set(filtered.map((event) => event.year))].sort((a, b) => b - a)
-    return unique
-  }, [filtered])
-
-  const selectedYear = activeYear && years.includes(activeYear) ? activeYear : years[0] ?? null
-  const visibleEvents = showAll ? filtered : filtered.filter((event) => event.year === selectedYear)
-
   return (
-    <section className="section" id="timeline" style={{ paddingTop: compact ? '3.5rem' : undefined }}>
-      <div className="container">
-        {!compact ? (
-          <div className="section-heading">
-            <span className="eyebrow">Interactive archive</span>
-            <h2>Career timeline</h2>
-            <p>
-              Twenty-eight verified moments from Lisbon to Riyadh and from the 2004 European final to the
-              November 2026 Portugal retirement.
-            </p>
-          </div>
-        ) : null}
-
-        <div className="filter-bar" role="group" aria-label="Filter timeline">
-          {timelineCategories.map((item) => (
+    <div className="timeline">
+      <div className="timeline__controls">
+        <div className="filter-row" role="group" aria-label="Filter timeline by category">
+          {categories.map((entry) => (
             <button
-              key={item.id}
+              key={entry.id}
               type="button"
-              className="filter-chip"
-              aria-pressed={category === item.id}
-              onClick={() => {
-                setCategory(item.id)
-                setShowAll(false)
-              }}
+              className={`filter-chip ${category === entry.id ? 'is-active' : ''}`}
+              aria-pressed={category === entry.id}
+              onClick={() => setCategory(entry.id)}
             >
-              {item.label}
+              {entry.label}
             </button>
           ))}
         </div>
 
-        <div className="timeline-layout">
-          <div className="timeline-years" role="group" aria-label="Select a year">
-            {years.map((year) => {
-              const count = filtered.filter((event) => event.year === year).length
-              return (
-                <button
-                  key={year}
-                  type="button"
-                  aria-current={selectedYear === year}
-                  onClick={() => {
-                    setActiveYear(year)
-                    setShowAll(false)
-                  }}
-                >
-                  {year}
-                  <em>{count}</em>
-                </button>
-              )
-            })}
-          </div>
+        <label className="timeline__select">
+          <Filter size={14} aria-hidden="true" />
+          <span className="sr-only">Filter timeline by chapter</span>
+          <select value={chapter} onChange={(event) => setChapter(event.target.value as ChapterId | 'all')}>
+            {chapterOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
 
-          <div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', alignItems: 'center', marginBottom: '1.2rem' }}>
-              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-                {showAll
-                  ? `Showing all ${visibleEvents.length} events in this category`
-                  : `${visibleEvents.length} event${visibleEvents.length === 1 ? '' : 's'} in ${selectedYear}`}
-              </p>
-              <button type="button" className="filter-chip" aria-pressed={showAll} onClick={() => setShowAll((value) => !value)}>
-                {showAll ? 'Return to year view' : 'Show all in category'}
-              </button>
-            </div>
-
-            <div className="timeline-events">
-              {visibleEvents.map((event, index) => (
-                <Reveal key={event.id} delay={index * 0.035}>
-                  <article className="timeline-card">
-                    <header>
-                      <h3>{event.title}</h3>
-                      <time dateTime={event.date}>{event.date}</time>
-                    </header>
-                    <p>{event.description}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
+        <p className="timeline__count" aria-live="polite">
+          {visible.length} entries
+        </p>
       </div>
-    </section>
+
+      <div className="timeline__legend">
+        <span className="timeline__legend-item">
+          <i className="legend-dot legend-dot--active" aria-hidden="true" /> Active club era
+        </span>
+        <span className="timeline__legend-item">
+          <i className="legend-dot legend-dot--complete" aria-hidden="true" /> Completed international
+          era
+        </span>
+      </div>
+
+      <div className="timeline__track">
+        <div className="timeline__rail" aria-hidden="true">
+          {!reduced ? <motion.span style={{ scaleY: progress }} /> : <span style={{ transform: 'scaleY(1)' }} />}
+        </div>
+
+        <ol ref={trackRef} className="timeline__list">
+          {visible.map((event, index) => {
+            const eventChapter = event.chapter ? chapterMap[event.chapter] : null
+            const label = event.chapter ? eraLabel[event.chapter] : 'Prologue'
+            return (
+              <li className="timeline__item" key={event.id}>
+                <span className="timeline__year">{event.year}</span>
+                <span className="timeline__node" aria-hidden="true" />
+                <div className="timeline__card">
+                  <div className="timeline__meta">
+                    <span className="timeline__date">{event.date}</span>
+                    <span className="timeline__category">{event.category}</span>
+                    {label ? (
+                      <span
+                        className={`timeline__era ${
+                          event.chapter === 'al-nassr' ? 'is-active' : ''
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3>{event.title}</h3>
+                  <p>{event.description}</p>
+                  {eventChapter ? (
+                    <Link to={eventChapter.route} className="timeline__link">
+                      {eventChapter.fullName} · {eventChapter.years}
+                    </Link>
+                  ) : null}
+                </div>
+                <span className="timeline__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </li>
+            )
+          })}
+        </ol>
+
+        {visible.length === 0 ? (
+          <p className="timeline__empty">No entries match those filters. Reset one of them to continue.</p>
+        ) : null}
+      </div>
+    </div>
   )
 }

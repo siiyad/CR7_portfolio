@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cr7-the-legacy.vercel.app/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/portugal</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/sporting-cp</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/manchester-united</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/real-madrid</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/juventus</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/al-nassr</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/trophy-room</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/statistics</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/timeline</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/social</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://cr7-the-legacy.vercel.app/sources</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/portugal</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/sporting-cp</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/manchester-united</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/real-madrid</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/juventus</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/al-nassr</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/trophy-room</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/statistics</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/timeline</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/social</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://siiyad-cristiano-ronaldo.vercel.app/sources</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

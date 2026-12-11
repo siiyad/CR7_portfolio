@@ -14,6 +14,36 @@ export interface TimelineEvent {
 
 export const timelineEvents: TimelineEvent[] = [
   {
+    id: 'born-funchal',
+    date: '5 February 1985',
+    year: 1985,
+    category: 'clubs',
+    chapter: null,
+    title: 'Born in Funchal',
+    description:
+      'Cristiano Ronaldo dos Santos Aveiro is born on the island of Madeira and grows up in the Santo António neighbourhood.',
+  },
+  {
+    id: 'andorinha',
+    date: '1995',
+    year: 1995,
+    category: 'clubs',
+    chapter: null,
+    title: 'First organised football',
+    description:
+      'Andorinha becomes his first youth club, the start of a structured path through Madeiran football.',
+  },
+  {
+    id: 'lisbon-move',
+    date: '1997',
+    year: 1997,
+    category: 'clubs',
+    chapter: null,
+    title: 'A twelve-year-old moves to Lisbon',
+    description:
+      'After Nacional, he leaves Madeira to join Sporting’s academy — the decisive move from island football to the mainland.',
+  },
+  {
     id: 'sporting-debut',
     date: '14 August 2002',
     year: 2002,

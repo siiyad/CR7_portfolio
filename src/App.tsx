@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { SiteFooter } from './components/layout/SiteFooter'
 import { ScrollToTop } from './components/layout/ScrollToTop'
+import { LightboxProvider } from './components/media/Lightbox'
 
 const HomePage = lazy(() => import('./pages/HomePage'))
 const PortugalPage = lazy(() => import('./pages/PortugalPage'))
@@ -24,7 +25,7 @@ function RouteFallback() {
     <main className="page-shell" aria-busy="true">
       <div className="container" style={{ paddingTop: 'calc(var(--header-h) + 3rem)' }}>
         <span className="eyebrow">CR7</span>
-        <h1 className="display-title text-outline">Loading</h1>
+        <h1 className="display-lg text-outline">Loading</h1>
       </div>
     </main>
   )
@@ -32,9 +33,10 @@ function RouteFallback() {
 
 export default function App() {
   const location = useLocation()
+  const reduced = useReducedMotion()
 
   return (
-    <>
+    <LightboxProvider>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -44,10 +46,10 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
@@ -68,6 +70,6 @@ export default function App() {
         </AnimatePresence>
       </Suspense>
       <SiteFooter />
-    </>
+    </LightboxProvider>
   )
 }

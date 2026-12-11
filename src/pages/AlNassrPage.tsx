@@ -1,214 +1,233 @@
-import { CalendarClock, Crown, Target } from 'lucide-react'
+import { ArrowUpRight, Radio } from 'lucide-react'
 import { ChapterHero } from '../components/career/ChapterHero'
+import { ChapterNav } from '../components/career/ChapterNav'
 import { EditorialImage } from '../components/media/EditorialImage'
-import { Reveal } from '../components/ui/Reveal'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { ArchiveLinkCard } from '../components/media/ArchiveVideo'
+import { FreshnessStamp } from '../components/ui/FreshnessStamp'
 import { chapterMap } from '../data/chapters'
+import { teamAchievements } from '../data/achievements'
+import { careerStats } from '../data/stats'
+import { getArchiveLinksForChapter } from '../data/videos'
 import { useSeo } from '../hooks/useSeo'
 
-const seasons = [
+const milestones = [
   {
-    label: '2022—23',
-    appearances: 19,
-    goals: 14,
-    detail: 'The arrival half-season.',
-    accent: 'rgba(240,196,25,0.55)',
+    date: 'January 2023',
+    title: 'Riyadh',
+    body: 'The move to Al Nassr is completed and a new league, a new continent and a new audience enter the career.',
   },
   {
-    label: '2023—24',
-    appearances: 51,
-    goals: 50,
-    detail: 'A Saudi Pro League record of 35 league goals.',
-    accent: 'rgba(240,196,25,0.72)',
+    date: '2023',
+    title: 'Arab Club Champions Cup',
+    body: 'A first team trophy with Al Nassr, in the Arab Club Champions Cup.',
   },
   {
-    label: '2024—25',
-    appearances: 41,
-    goals: 35,
-    detail: 'A second consecutive league Golden Boot.',
-    accent: 'rgba(240,196,25,0.85)',
+    date: '2023—24 & 2024—25',
+    title: 'Saudi Pro League Golden Boot',
+    body: 'Back-to-back league top-scorer awards mark the Saudi chapter’s scoring standard.',
   },
   {
-    label: '2025—26',
-    appearances: 37,
-    goals: 30,
-    detail: 'Al Nassr win the Saudi Pro League title.',
-    accent: 'rgba(240,196,25,0.94)',
+    date: 'June 2025',
+    title: 'Contract to 2027',
+    body: 'An extension keeps the chapter active through June 2027.',
   },
   {
-    label: '2026—27',
-    appearances: 17,
-    goals: 12,
-    detail: 'Current season, verified 10 December 2026.',
-    accent: '#f0c419',
+    date: '2025—26',
+    title: 'Saudi Pro League champions',
+    body: 'Al Nassr win the 2025—26 Saudi Pro League title — the second team honour of the spell.',
+  },
+  {
+    date: '10 December 2026',
+    title: 'The active record',
+    body: '165 appearances, 141 goals and a career total of 988 senior goals. The pursuit of 1,000 continues.',
   },
 ]
 
 export default function AlNassrPage() {
+  const chapter = chapterMap['al-nassr']
+  const honours = teamAchievements.filter((item) => item.chapter === 'al-nassr')
+  const careerGoals = careerStats.find((stat) => stat.id === 'total-goals')?.value ?? 988
+  const remaining = Math.max(0, 1000 - careerGoals)
+  const progress = Math.min(100, (careerGoals / 1000) * 100)
+
   useSeo({
-    title: 'Al Nassr · CR7 — The Legacy',
+    title: 'Al Nassr · CR7 — The Standard',
     description:
-      'Cristiano Ronaldo’s Al Nassr chapter: 141 goals in 165 appearances, the 2025—26 Saudi Pro League title and a contract to 2027.',
+      'The active Al Nassr chapter: 141 goals, the 2025–26 Saudi Pro League title, back-to-back Golden Boots, a contract to 2027 and the pursuit of 1,000 career goals.',
     canonicalPath: '/al-nassr',
   })
 
-  const chapter = chapterMap['al-nassr']
-  const largestSeasonGoals = Math.max(...seasons.map((season) => season.goals))
-
   return (
-    <main className="page-shell" id="main-content">
+    <main id="main-content" className="page page--al-nassr">
       <ChapterHero chapter={chapter}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-          <span className="chip">Current club chapter</span>
-          <span className="chip">Snapshot: 10 December 2026</span>
-          <span className="chip">Contract to 2027</span>
-        </div>
+        <span className="live-badge">
+          <Radio size={13} aria-hidden="true" /> Active club chapter
+        </span>
       </ChapterHero>
 
-      <section
-        className="section"
-        aria-labelledby="alnassr-current"
-        style={{
-          background: 'linear-gradient(180deg, rgba(11,31,69,0.72), rgba(8,10,9,0.92) 62%)',
-          borderTop: '1px solid rgba(240,196,25,0.22)',
-          borderBottom: '1px solid rgba(240,196,25,0.18)',
-        }}
-      >
-        <div className="container split split--image-right">
-          <Reveal>
-            <span className="eyebrow">
-              <Target size={15} aria-hidden="true" /> Saudi football
-            </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.6vw, 3.1rem)', marginTop: '0.8rem' }} id="alnassr-current">
-              141 goals and still advancing
+      <section className="section nassr-now">
+        <div className="container nassr-now__grid">
+          <div className="nassr-now__copy">
+            <span className="eyebrow">The ongoing chapter</span>
+            <h2 className="display-lg">
+              The record is still
+              <br />
+              <span className="text-serif">being written.</span>
             </h2>
-            <p className="lede" style={{ marginTop: '1.3rem' }}>
-              Ronaldo’s Al Nassr era is the current club chapter. It is deliberately structured for updates:
-              season figures live in one data file and every changing number is dated.
+            <p>
+              Al Nassr is not an epilogue. It is the active present: a club chapter under contract
+              through June 2027, with a league title won in 2025—26 and a scoring record that has
+              already passed 140 goals in Riyadh.
             </p>
-            <div className="stat-grid" style={{ marginTop: '1.7rem' }}>
-              <div className="stat-card" data-accent="true">
-                <strong>165</strong>
-                <span>Appearances</span>
-                <p>All senior club competitions.</p>
+            <p>
+              It is also the chapter that makes the retirement distinction concrete. The Portugal
+              international career ended in November 2026. The club career did not.
+            </p>
+
+            <dl className="nassr-now__figures">
+              <div>
+                <dd>165</dd>
+                <dt>Al Nassr appearances</dt>
               </div>
-              <div className="stat-card" data-accent="true">
-                <strong>141</strong>
-                <span>Goals</span>
-                <p>All senior club competitions.</p>
+              <div>
+                <dd>141</dd>
+                <dt>Al Nassr goals</dt>
               </div>
-              <div className="stat-card">
-                <strong>112</strong>
-                <span>Saudi Pro League goals</span>
-                <p>League matches only.</p>
+              <div>
+                <dd>2027</dd>
+                <dt>Contract horizon</dt>
               </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
+            </dl>
+          </div>
+
+          <div className="nassr-now__media">
             <EditorialImage
               assetId="al-nassr"
-              alt="Cristiano Ronaldo playing for Al Nassr in a 2023 Asian continental competition match."
-              ratio="4 / 3"
-              objectPosition="50% 24%"
+              alt="Cristiano Ronaldo playing for Al Nassr in 2023."
+              caption="Riyadh, 2023 — the beginning of the Saudi chapter."
+              ratio="4 / 5"
+              sizes="(max-width: 980px) 100vw, 38vw"
             />
-          </Reveal>
+          </div>
+
+          <aside className="nassr-tracker" aria-labelledby="nassr-tracker-title">
+            <span className="eyebrow">Milestone tracker</span>
+            <h3 id="nassr-tracker-title">The pursuit of 1,000</h3>
+            <div
+              className="nassr-tracker__bar"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={1000}
+              aria-valuenow={careerGoals}
+              aria-label={`Career goals: ${careerGoals} of 1000`}
+            >
+              <span style={{ width: `${progress}%` }} />
+            </div>
+            <div className="nassr-tracker__numbers">
+              <span>
+                <strong>{careerGoals}</strong> senior goals
+              </span>
+              <span>
+                <strong>{remaining}</strong> to 1,000
+              </span>
+            </div>
+            <p>
+              Snapshot figure. Al Nassr totals update in the central data layer, not in the page
+              markup.
+            </p>
+            <FreshnessStamp context="Career goals" />
+            <span className="nassr-tracker__badge">
+              <Radio size={12} aria-hidden="true" /> Season active at snapshot
+            </span>
+          </aside>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="season-bars">
+      <section className="section nassr-ledger">
         <div className="container">
-          <SectionHeading
-            eyebrow="Season by season"
-            title="The Riyadh scoring curve"
-            description="The 2026—27 season is a dated snapshot, not a prediction. Update one data file and the whole page follows."
-            id="season-bars"
-          />
-          <ul className="milestone-list">
-            {seasons.map((season) => (
-              <li key={season.label}>
-                <span style={{ fontWeight: 800, color: chapter.accent }}>{season.label}</span>
-                <div>
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      height: '12px',
-                      borderRadius: '999px',
-                      background: 'rgba(246,243,236,0.08)',
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${(season.goals / largestSeasonGoals) * 100}%`,
-                        height: '100%',
-                        background: season.accent,
-                      }}
-                    />
+          <header className="nassr-ledger__head">
+            <span className="eyebrow">Saudi chapter</span>
+            <h2 className="display-md">Two trophies. Two Golden Boots. One active contract.</h2>
+          </header>
+
+          <div className="nassr-ledger__grid">
+            <div className="nassr-trophies">
+              {honours.map((honour) => (
+                <article key={honour.id} className="nassr-trophy">
+                  <span className="nassr-trophy__count">×{honour.count}</span>
+                  <div>
+                    <h3>{honour.name}</h3>
+                    <p>{honour.years.join(' · ')}</p>
+                    <span>{honour.description}</span>
                   </div>
-                  <small style={{ display: 'block', marginTop: '0.45rem', color: 'var(--muted)' }}>
-                    {season.goals} goals in {season.appearances} appearances — {season.detail}
-                  </small>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+                </article>
+              ))}
+            </div>
 
-      <section className="section" aria-labelledby="alnassr-honours">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Verified honours"
-            title="What Al Nassr has won with Ronaldo"
-            description="Titles, finals and records are separated. Runner-up finishes are not counted as trophies."
-            id="alnassr-honours"
-          />
-          <div className="grid-3">
-            <Reveal>
-              <article className="trophy-card">
-                <div className="trophy-card__top">
-                  <span className="trophy-count">1 title</span>
-                  <span className="card__icon" style={{ width: 38, height: 38, marginBottom: 0 }}>
-                    <Crown size={18} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3>Saudi Pro League</h3>
-                <div className="trophy-card__years">
-                  <span>2025—26</span>
-                </div>
-                <p>The club’s league championship in Ronaldo’s fourth full Saudi season.</p>
-              </article>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <article className="trophy-card">
-                <div className="trophy-card__top">
-                  <span className="trophy-count">1 title</span>
-                  <span className="card__icon" style={{ width: 38, height: 38, marginBottom: 0 }}>
-                    <Crown size={18} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3>Arab Club Champions Cup</h3>
-                <div className="trophy-card__years">
-                  <span>2023</span>
-                </div>
-                <p>Two goals in the final against Al Hilal; Al Nassr won 2—1 after extra time.</p>
-              </article>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <article className="card">
-                <span className="card__icon">
-                  <CalendarClock size={20} aria-hidden="true" />
-                </span>
-                <h3>Contract and future</h3>
-                <p>
-                  Ronaldo signed an Al Nassr extension in June 2025, keeping the current chapter running
-                  through 2027.
-                </p>
-              </article>
-            </Reveal>
+            <div className="nassr-ledger__note">
+              <span className="eyebrow">Competition context</span>
+              <p>
+                The Saudi Pro League title of 2025—26 and the 2023 Arab Club Champions Cup are both
+                counted as official team honours in the archive. Continental AFC Champions League
+                Elite campaigns are tracked as competition context, not as trophies.
+              </p>
+              <p>
+                Transfer rumours, unconfirmed contract stories and unverified league statistics are
+                deliberately excluded. When the season advances, the central snapshot is updated
+                first.
+              </p>
+              <a
+                className="text-link"
+                href="https://www.alnassr.sa/"
+                target="_blank"
+                rel="noreferrer noopener external"
+              >
+                Al Nassr official site <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
+
+      <section className="section nassr-milestones">
+        <div className="container">
+          <span className="eyebrow">Since January 2023</span>
+          <h2 className="display-md">The chapter, in order.</h2>
+          <ol className="nassr-milestones__list">
+            {milestones.map((milestone, index) => (
+              <li key={milestone.title}>
+                <span className="nassr-milestones__index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="nassr-milestones__date">{milestone.date}</span>
+                <div>
+                  <h3>{milestone.title}</h3>
+                  <p>{milestone.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="nassr-archive">
+        <div className="container">
+          <div className="archive-head">
+            <div>
+              <span className="eyebrow">Official archive</span>
+              <h2 id="nassr-archive" className="display-md">
+                Riyadh, at the source.
+              </h2>
+            </div>
+            <p>Club footage and official channels, opened externally.</p>
+          </div>
+          <div className="archive-links">
+            {getArchiveLinksForChapter('al-nassr').map((link) => (
+              <ArchiveLinkCard key={link.id} link={link} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ChapterNav current="al-nassr" />
     </main>
   )
 }

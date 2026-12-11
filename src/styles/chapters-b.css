@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   CHAPTERS B — Manchester United, Real Madrid, Juventus, Al Nassr
+   ========================================================================== */
+
+/* Manchester United — two acts ------------------------------------------- */
+
+.page--united {
+  background: #0c0708;
+}
+
+.united-acts {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(211, 32, 48, 0.13), transparent 46%),
+    #0c0708;
+}
+
+.united-acts__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.united-acts__intro h2 {
+  grid-column: 1;
+  margin-top: 1rem;
+}
+
+.united-acts__intro .eyebrow {
+  grid-column: 1;
+  color: #e05563;
+}
+
+.united-acts__intro p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  max-width: 44ch;
+  padding-bottom: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.act-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid rgba(211, 32, 48, 0.28);
+  background: rgba(211, 32, 48, 0.28);
+}
+
+.act-tabs__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: clamp(1.1rem, 2.6vw, 1.7rem);
+  background: #120b0d;
+  text-align: left;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.act-tabs__tab:hover {
+  background: #1a0f12;
+}
+
+.act-tabs__tab.is-active {
+  background: var(--crimson);
+}
+
+.act-tabs__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 240, 232, 0.65);
+}
+
+.act-tabs__tab.is-active .act-tabs__label {
+  color: #ffffff;
+}
+
+.act-tabs__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.act-panel {
+  border: 1px solid rgba(211, 32, 48, 0.28);
+  border-top: 0;
+  padding: clamp(1.4rem, 3.4vw, 2.6rem);
+  background: #100a0c;
+}
+
+.act-panel__head {
+  max-width: 54rem;
+}
+
+.act-panel__head .eyebrow {
+  color: #e05563;
+}
+
+.act-panel__head h3 {
+  margin-top: 0.8rem;
+}
+
+.act-panel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.6rem, 4vw, 3rem);
+  margin-top: clamp(1.8rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+.act-panel__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.act-panel__copy p {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.act-panel__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.act-panel__figures div {
+  padding: 1rem;
+  background: #0c0708;
+}
+
+.act-panel__figures dd {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: #f0707c;
+}
+
+.act-panel__figures dt {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.act-panel__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(1.6rem, 4vw, 3rem);
+  margin-top: clamp(1.8rem, 3vw, 2.6rem);
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.act-panel__lower h4 {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.act-milestones {
+  border-top: 1px solid var(--line);
+}
+
+.act-milestones li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.act-milestones li span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: #e05563;
+}
+
+.act-trophies {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.act-trophies li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--muted-strong);
+}
+
+.act-trophies svg {
+  flex: none;
+  color: #e05563;
+  transform: translateY(2px);
+}
+
+.united-ledger {
+  border-top: 1px solid var(--line);
+  background: #0a0708;
+}
+
+.united-ledger__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.united-ledger h2 {
+  margin-block: 1rem 1.2rem;
+}
+
+.united-ledger p {
+  max-width: 46ch;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.ledger-table caption {
+  caption-side: top;
+  padding-bottom: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+
+.ledger-table th,
+.ledger-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.ledger-table th:first-child,
+.ledger-table td:first-child {
+  text-align: left;
+}
+
+.ledger-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--line-strong);
+}
+
+.ledger-table tbody th {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ledger-table tbody tr:last-child {
+  background: rgba(211, 32, 48, 0.12);
+}
+
+.ledger-table tbody tr:last-child th,
+.ledger-table tbody tr:last-child td {
+  color: #ffb3ba;
+  border-bottom-color: rgba(211, 32, 48, 0.4);
+}
+
+/* Real Madrid ------------------------------------------------------------- */
+
+.page--madrid {
+  background: #0a0b0d;
+}
+
+.madrid-cinema {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 92svh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.madrid-cinema__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.madrid-cinema__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: grayscale(0.5) contrast(1.05) brightness(0.72);
+}
+
+.madrid-cinema__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, #0a0b0d 4%, rgba(10, 11, 13, 0.3) 55%, rgba(10, 11, 13, 0.55) 100%),
+    linear-gradient(to right, rgba(10, 11, 13, 0.75), transparent 62%);
+}
+
+.madrid-cinema__copy {
+  position: relative;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.madrid-cinema__copy .eyebrow {
+  color: var(--gold-bright);
+}
+
+.madrid-cinema__figure {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 32vw, 27rem);
+  font-weight: 800;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 162, 74, 0.6);
+}
+
+.madrid-cinema__line {
+  max-width: 18ch;
+  margin-top: -0.2em;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.madrid-cinema__note {
+  max-width: 48ch;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.madrid-seasons {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(201, 162, 74, 0.1), transparent 44%),
+    #0a0b0d;
+}
+
+.madrid-seasons__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.madrid-seasons__head h2 {
+  margin-top: 1rem;
+}
+
+.madrid-seasons__head p {
+  max-width: 34ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted-strong);
+}
+
+.madrid-seasons__strip {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.season-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  min-height: 11rem;
+  padding: 0.9rem 0.7rem;
+  background: #0c0d10;
+  transition: background-color 0.3s var(--ease);
+}
+
+.season-card:hover {
+  background: #121418;
+}
+
+.season-card__season {
+  margin-bottom: auto;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.season-card__goals {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.season-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.madrid-seasons__method {
+  max-width: 64ch;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.madrid-europe {
+  border-top: 1px solid var(--line);
+  background: #08090b;
+}
+
+.madrid-europe__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: center;
+}
+
+.madrid-europe__copy h2 {
+  margin-block: 1rem 1.2rem;
+}
+
+.madrid-europe__copy p {
+  max-width: 48ch;
+  margin-bottom: 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.madrid-europe__media {
+  border: 1px solid var(--line);
+  background: #0c0e11;
+  padding-top: clamp(1rem, 2vw, 1.4rem);
+}
+
+.europe-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0 clamp(1rem, 2vw, 1.4rem) clamp(1rem, 2vw, 1.4rem);
+}
+
+.europe-list li {
+  padding: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.europe-list__year {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.europe-list li p {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.madrid-honours {
+  border-top: 1px solid var(--line);
+}
+
+.madrid-honours__head {
+  max-width: 56rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.madrid-honours__head h2 {
+  margin-top: 1rem;
+}
+
+.honours-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: transparent;
+}
+
+.honours-grid > div {
+  display: flex;
+  background: #0a0b0d;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.honour-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 9rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  background: #0a0b0d;
+}
+
+.honour-card__count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.honour-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.05;
+}
+
+.honour-card__desc {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* Juventus ---------------------------------------------------------------- */
+
+.page--juventus {
+  background: #0a0a0b;
+}
+
+.juve-monolith {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(214, 214, 210, 0.06), transparent 46%),
+    #0a0a0b;
+}
+
+.juve-monolith__grid {
+  display: grid;
+  grid-template-columns: 0.55fr minmax(0, 1.05fr) minmax(0, 0.7fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.juve-monolith__figure {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--paper);
+  padding-top: 0.6rem;
+}
+
+.juve-monolith__figure span {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 0.75;
+  letter-spacing: -0.06em;
+  color: var(--paper);
+}
+
+.juve-monolith__figure small {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.juve-monolith__copy h2 {
+  margin-block: 1rem 1.4rem;
+}
+
+.juve-monolith__copy p {
+  max-width: 60ch;
+  margin-bottom: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--muted-strong);
+}
+
+.juve-monolith__media {
+  margin-top: 1.5rem;
+}
+
+.juve-season-grid {
+  border-top: 1px solid var(--line);
+  background: #080809;
+}
+
+.juve-season-grid__head {
+  max-width: 50rem;
+  margin-bottom: clamp(2rem, 4vw, 2.6rem);
+}
+
+.juve-season-grid__head h2 {
+  margin-top: 1rem;
+}
+
+.juve-season-grid__table {
+  border-top: 1px solid var(--line-strong);
+}
+
+.juve-season-grid__row {
+  display: grid;
+  grid-template-columns: 8rem 5rem 5rem minmax(0, 1fr);
+  gap: clamp(0.8rem, 2vw, 2rem);
+  align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.juve-season-grid__row--head {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.juve-season-grid__season {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.juve-season-grid__goals {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.juve-season-grid__row--total {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: rgba(214, 214, 210, 0.05);
+}
+
+.juve-archive-plate {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  border-block: 1px solid var(--line);
+  background: #0e0e10;
+}
+
+.juve-archive-plate__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.juve-archive-plate h2 {
+  margin-block: 1rem 1.6rem;
+}
+
+.juve-honours {
+  border-top: 1px solid var(--line);
+}
+
+.juve-honours li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.juve-honours__count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--paper);
+}
+
+.juve-honours__name {
+  font-size: 0.92rem;
+}
+
+.juve-honours__years {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.juve-archive-plate__note {
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(140deg, rgba(214, 214, 210, 0.06), transparent 60%),
+    #0a0a0b;
+}
+
+.juve-archive-plate__label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-soft);
+}
+
+.juve-archive-plate__note p {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.juve-archive-plate__note .text-link {
+  margin-top: 0.6rem;
+}
+
+/* Al Nassr ---------------------------------------------------------------- */
+
+.page--al-nassr {
+  background: #0b0a07;
+}
+
+.nassr-now {
+  background:
+    radial-gradient(ellipse at 88% 10%, rgba(230, 185, 60, 0.12), transparent 46%),
+    #0b0a07;
+}
+
+.nassr-now__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.65fr) minmax(0, 0.55fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.nassr-now__copy h2 {
+  margin-block: 1rem 1.3rem;
+}
+
+.nassr-now__copy > p {
+  max-width: 54ch;
+  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.nassr-now__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.nassr-now__figures div {
+  padding: 1rem;
+  background: #0b0a07;
+}
+
+.nassr-now__figures dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--amber);
+}
+
+.nassr-now__figures dt {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nassr-now__media {
+  padding-top: 2.5rem;
+}
+
+.nassr-tracker {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  border: 1px solid rgba(230, 185, 60, 0.28);
+  background: #0e0c08;
+}
+
+.nassr-tracker h3 {
+  margin-block: 0.5rem 1.1rem;
+  font-size: 1.5rem;
+}
+
+.nassr-tracker__bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(230, 185, 60, 0.16);
+  overflow: hidden;
+}
+
+.nassr-tracker__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b08a24, var(--amber));
+}
+
+.nassr-tracker__numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nassr-tracker__numbers strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+
+.nassr-tracker > p {
+  margin-block: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.nassr-tracker__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.nassr-ledger {
+  border-top: 1px solid var(--line);
+  background: #080705;
+}
+
+.nassr-ledger__head {
+  max-width: 56rem;
+  margin-bottom: clamp(2rem, 4vw, 2.8rem);
+}
+
+.nassr-ledger__head h2 {
+  margin-top: 1rem;
+}
+
+.nassr-ledger__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.nassr-trophies {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.nassr-trophy {
+  display: flex;
+  gap: 1.2rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: #0b0a07;
+}
+
+.nassr-trophy__count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+}
+
+.nassr-trophy h3 {
+  font-size: 1.15rem;
+}
+
+.nassr-trophy p {
+  margin-block: 0.2rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.nassr-trophy div > span {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted-strong);
+}
+
+.nassr-ledger__note {
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--line);
+  background: #0e0c08;
+}
+
+.nassr-ledger__note p {
+  margin-block: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.nassr-milestones {
+  border-top: 1px solid var(--line);
+}
+
+.nassr-milestones h2 {
+  margin-block: 1rem clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.nassr-milestones__list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.nassr-milestones__list li {
+  display: grid;
+  grid-template-columns: 2.2rem 9rem minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: baseline;
+  padding-block: clamp(1.1rem, 2.4vw, 1.7rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.nassr-milestones__index {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--amber);
+}
+
+.nassr-milestones__date {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nassr-milestones__list h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.2rem;
+}
+
+.nassr-milestones__list p {
+  max-width: 62ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted-strong);
+}
+
+/* chapter accents --------------------------------------------------------- */
+
+.chapter-hero--sporting-cp .chapter-hero__statement,
+.chapter-hero--sporting-cp .chapter-hero__motif {
+  color: #e8f0e6;
+}
+
+.chapter-hero--manchester-united .chapter-hero__statement {
+  letter-spacing: -0.025em;
+}
+
+.chapter-hero--real-madrid .chapter-hero__motif {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chapter-hero--juventus .chapter-hero__statement {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.chapter-hero--al-nassr .chapter-hero__motif {
+  color: var(--amber);
+}
+
+@media (max-width: 1100px) {
+  .nassr-now__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .nassr-tracker {
+    position: static;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem;
+    align-items: center;
+  }
+
+  .nassr-tracker h3 {
+    grid-column: 1;
+  }
+
+  .nassr-tracker__bar,
+  .nassr-tracker__numbers,
+  .nassr-tracker > p,
+  .nassr-tracker__badge {
+    grid-column: 1 / -1;
+  }
+
+  .nassr-tracker .freshness {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 980px) {
+  .united-acts__intro,
+  .act-panel__grid,
+  .act-panel__lower,
+  .united-ledger__grid,
+  .madrid-europe__grid,
+  .juve-monolith__grid,
+  .juve-archive-plate__grid,
+  .nassr-ledger__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .united-acts__intro p {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .madrid-seasons__strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .honours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .juve-monolith__figure {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .juve-monolith__media {
+    max-width: 440px;
+  }
+
+  .nassr-now__media {
+    padding-top: 0;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 680px) {
+  .act-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .act-panel__figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .act-milestones li {
+    grid-template-columns: 5.5rem 1fr;
+  }
+
+  .madrid-seasons__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .madrid-seasons__strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .europe-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .honours-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .juve-season-grid__row {
+    grid-template-columns: 5rem 3.5rem 3.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .nassr-now__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nassr-now__figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nassr-milestones__list li {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    gap: 0.6rem 1rem;
+  }
+
+  .nassr-milestones__date {
+    grid-column: 2;
+  }
+
+  .nassr-milestones__list li > div {
+    grid-column: 2;
+  }
+
+  .juve-honours li {
+    grid-template-columns: 2.2rem 1fr;
+  }
+
+  .juve-honours__years {
+    grid-column: 2;
+  }
+
+  .nassr-tracker .freshness {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
